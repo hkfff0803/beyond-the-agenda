@@ -1,0 +1,143 @@
+/* ============================================================
+   第四场《中国来了》—— 六张卡按时间排好，一段一段接通
+   ============================================================ */
+.act4{position:relative;background:#04090C;color:#F2EADA}
+.act4 .act4-stage{position:relative;padding:104px 0 110px;overflow:hidden}
+.act4 .act4-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(60% 44% at 50% 6%,rgba(36,68,78,.28),transparent 66%),
+    radial-gradient(80% 60% at 50% 100%,rgba(8,20,26,.9),transparent 70%);
+}
+.act4 .act4-inner{position:relative;z-index:2}
+
+.act4 .a4-kick{font:10px/1 var(--mono);letter-spacing:.26em;color:rgba(240,199,128,.85);
+  display:flex;align-items:center;gap:12px}
+.act4 .a4-kick::before{content:"";width:26px;height:1px;background:rgba(240,199,128,.6)}
+.act4 .a4-title{margin:16px 0 0;font:600 clamp(26px,3.2vw,42px)/1.35 var(--serif);
+  letter-spacing:.04em;color:#F7F1E2}
+.act4 .a4-sub{margin:12px 0 0;font:400 13.5px/1.9 var(--serif);color:rgba(242,234,218,.62)}
+
+/* ---------- 时间线 ---------- */
+.act4 .a4-board{margin-top:34px}
+.act4 .a4-tl{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.act4 .a4-slot{
+  position:relative;min-height:212px;padding:26px 12px 14px;
+  border-top:1px solid rgba(237,231,214,.2);cursor:pointer;
+  transition:background .25s,border-color .25s;
+}
+.act4 .a4-slot .a4-dot{
+  position:absolute;left:0;top:-4px;width:7px;height:7px;border-radius:50%;
+  background:rgba(237,231,214,.28);transition:.3s;
+}
+.act4 .a4-slot.on{border-top-color:rgba(240,199,128,.7);background:rgba(240,199,128,.05)}
+.act4 .a4-slot.on .a4-dot{background:#F0C780;box-shadow:0 0 12px rgba(240,199,128,.85)}
+.act4 .a4-slot.hot{border-top-color:#F0C780;background:rgba(240,199,128,.07)}
+.act4 .a4-slot.bad{border-top-color:#C45442;animation:a4shake .3s ease-in-out 2}
+@keyframes a4shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.act4 .a4-idx{font:8.5px/1 var(--mono);letter-spacing:.14em;color:rgba(237,231,214,.3)}
+.act4 .a4-slot.on .a4-idx{color:rgba(240,199,128,.75)}
+.act4 .a4-fill{padding-top:8px}
+.act4 .a4-fill .y{font:9.5px/1 var(--mono);letter-spacing:.14em;color:#F0C780}
+.act4 .a4-fill .t{margin-top:8px;font:600 15px/1.35 var(--serif);letter-spacing:.04em;color:#F7F1E2}
+.act4 .a4-fill .c{margin-top:8px;font:600 13.5px/1.5 var(--serif);color:#EFD9B4}
+.act4 .a4-fill .d{margin-top:7px;font:400 11.5px/1.7 var(--serif);color:rgba(242,234,218,.56)}
+
+/* ---------- 卡池 ---------- */
+.act4 .a4-pool{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.act4 .a4-card{
+  padding:11px 18px;border:1px solid rgba(237,231,214,.22);
+  background:rgba(237,231,214,.035);color:#EDE7D6;cursor:pointer;
+  font:600 13.5px/1.4 var(--serif);letter-spacing:.03em;transition:.2s;font-family:inherit;
+}
+.act4 .a4-card:hover{border-color:rgba(240,199,128,.55)}
+.act4 .a4-card.sel{border-color:#F0C780;background:rgba(240,199,128,.14);color:#FFF3D0}
+.act4 .a4-card.done{opacity:.22;cursor:default}
+.act4 .a4-card.dragging{opacity:.35}
+.act4 .a4-ghost{position:fixed;z-index:9999;pointer-events:none;margin:0;
+  box-shadow:0 18px 44px rgba(0,0,0,.55)}
+
+.act4 .a4-msg{margin-top:16px;font:400 13px/1.85 var(--serif);color:rgba(242,234,218,.66);min-height:1.9em}
+.act4 .a4-msg b{color:#F0C780}
+
+/* ---------- 收尾 ---------- */
+.act4 .a4-facts{margin-top:34px;padding-top:22px;border-top:1px solid rgba(237,231,214,.14);
+  opacity:0;transform:translateY(10px);pointer-events:none;transition:.6s}
+.act4 .a4-facts.on{opacity:1;transform:none;pointer-events:auto}
+.act4 .a4-fh{font:600 14px/1.4 var(--serif);color:#F0C780;letter-spacing:.04em}
+.act4 .a4-facts ul{list-style:none;margin:12px 0 0;padding:0;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:2px 34px}
+.act4 .a4-facts li{padding:11px 0;border-bottom:1px solid rgba(237,231,214,.08)}
+.act4 .a4-facts li b{display:block;font:600 12px/1.4 var(--mono);letter-spacing:.08em;color:rgba(240,199,128,.85)}
+.act4 .a4-facts li span{display:block;margin-top:5px;font:400 13px/1.75 var(--serif);color:rgba(242,234,218,.72)}
+.act4 .a4-sum{margin:16px 0 0;font:400 13.5px/1.9 var(--serif);color:rgba(242,234,218,.78)}
+
+.act4 .a4-you{margin-top:26px;display:flex;flex-wrap:wrap;gap:26px 40px;opacity:0;transition:.6s}
+.act4 .a4-you.on{opacity:1}
+.act4 .a4-you .k{font:9px/1 var(--mono);letter-spacing:.16em;color:rgba(242,234,218,.4)}
+.act4 .a4-you .v{margin-top:8px;font:600 24px/1.2 var(--mono);color:#F2EADA}
+.act4 .a4-you .v small{font:9px/1 var(--mono);color:rgba(242,234,218,.4)}
+.act4 .a4-you .echo{font:400 12.5px/1.9 var(--serif);color:rgba(242,234,218,.55)}
+.act4 .a4-you .echo b{display:block;color:#F0C780;font-weight:600;margin-top:3px}
+
+.act4 .a4-foot{margin-top:34px;padding-top:22px;border-top:1px solid rgba(237,231,214,.14);
+  display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.act4 .a4-q{margin:0;font:400 13px/1.9 var(--serif);color:rgba(242,234,218,.6);max-width:46em}
+.act4 .a4-btns{display:flex;gap:10px}
+.act4 .a4btn{
+  padding:10px 18px;border:1px solid rgba(240,199,128,.45);
+  font:10px/1 var(--mono);letter-spacing:.16em;color:#F0C780;
+  background:rgba(6,14,18,.5);transition:.22s;cursor:pointer;
+}
+.act4 .a4btn:hover{background:#F0C780;color:#0A1418;border-color:#F0C780}
+.act4 .a4btn.solid{background:#F0C780;color:#0A1418;border-color:#F0C780}
+.act4 .a4btn.solid:hover{background:#FFDDA0}
+
+@media (max-width:900px){
+  .act4 .a4-tl{grid-template-columns:repeat(3,1fr);row-gap:16px}
+  .act4 .a4-slot{min-height:0}
+  .act4 .a4-facts ul{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .act4 .act4-stage{padding:72px 0 84px}
+  .act4 .a4-tl{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ===== v2：双轨 + 成果累计 ===== */
+.act4 .a4-stats{display:flex;flex-wrap:wrap;gap:18px 34px;margin-top:22px;
+  padding:14px 0;border-top:1px solid rgba(237,231,214,.14);
+  border-bottom:1px solid rgba(237,231,214,.14)}
+.act4 .a4-stat{display:flex;align-items:baseline;gap:8px}
+.act4 .a4-stat b{font:600 22px/1 var(--mono);color:#F0C780;font-variant-numeric:tabular-nums}
+.act4 .a4-stat span{font:10px/1.4 var(--mono);letter-spacing:.08em;color:rgba(242,234,218,.45)}
+.act4 .a4-stat.pulse b{animation:a4pulse .5s ease-out}
+@keyframes a4pulse{0%{transform:scale(1.25);color:#FFF3D0}100%{transform:scale(1)}}
+
+.act4 .a4-tlabel{margin:22px 0 10px;font:9px/1 var(--mono);letter-spacing:.16em;
+  color:rgba(242,234,218,.4)}
+.act4 .a4-tlabel.always{color:rgba(126,170,180,.85)}
+
+.act4 .a4-al{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.act4 .a4-slot-al{border-top:1px dashed rgba(126,170,180,.45);min-height:150px}
+.act4 .a4-slot-al.on{border-top-color:#7EAAB4;background:rgba(126,170,180,.06)}
+.act4 .a4-slot-al.on .a4-dot{background:#7EAAB4;box-shadow:0 0 12px rgba(126,170,180,.8)}
+.act4 .a4-slot-al.hot{border-top-color:#7EAAB4;background:rgba(126,170,180,.07)}
+
+@media (max-width:900px){
+  .act4 .a4-al{grid-template-columns:1fr}
+}
+
+/* ===== v3：年份在轴上、每格写难处 ===== */
+.act4 .a4-tl{grid-template-columns:repeat(5,1fr)}
+.act4 .a4-slot{padding:24px 12px 14px;min-height:0}
+.act4 .a4-yr{font:600 15px/1 var(--mono);letter-spacing:.04em;color:#F0C780}
+.act4 .a4-need{margin-top:9px;font:400 12.5px/1.75 var(--serif);color:rgba(242,234,218,.66);
+  min-height:5.2em}
+.act4 .a4-slot.on .a4-need{display:none}
+.act4 .a4-fill .c{margin-top:10px;font:600 13.5px/1.5 var(--serif);color:#F0C780}
+.act4 .a4-fill .d{margin-top:6px;font:400 11.5px/1.7 var(--serif);color:rgba(242,234,218,.58)}
+
+@media (max-width:900px){
+  .act4 .a4-tl{grid-template-columns:repeat(2,1fr)}
+  .act4 .a4-need{min-height:0}
+}

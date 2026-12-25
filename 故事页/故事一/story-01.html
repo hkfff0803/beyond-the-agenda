@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>风暴将至｜瓦努阿图：一条预警的最后十公里</title>
+<meta name="description" content="2015 年帕姆登陆前几个小时，邦吉尔村没有信号。一条预警如何穿过八十三座岛，又断在哪里。">
+<link rel="stylesheet" href="story-01.css?v=22">
+<link rel="stylesheet" href="story-01-act1.css?v=61">
+<link rel="stylesheet" href="story-01-act2.css?v=61">
+<link rel="stylesheet" href="story-01-act4.css?v=61">
+<link rel="stylesheet" href="story-01-mu.css?v=2">
+<link rel="stylesheet" href="story-01-story.css?v=10">
+<link rel="stylesheet" href="story-01-polish.css?v=1">
+<link rel="stylesheet" href="story-01-flow.css?v=2">
+</head>
+<body>
+
+
+<!-- ============ 0 / HERO ============ -->
+<header class="hero" id="s0" data-mdb="1">
+  <div class="hero-media">
+    <img src="assets/s01/scene-sea.jpg" alt="夜里的热带太平洋海面，远处一道积雨云墙正在压过来；AI 场景复原，画面里没有人，不是当时的照片">
+  </div>
+  <svg class="hero-iso" id="isoHero" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="hero-frame"><i></i><i></i><i></i><i></i></div>
+
+  <div class="hero-top">
+    <div class="l"><span>STORY 01</span><span class="dot"></span><span>瓦努阿图 · 太平洋</span></div>
+    <span>灾害预警与社区韧性</span>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="pre">A WARNING IN THE LAST TEN KILOMETERS</div>
+      <h1 class="hero-title">风暴将至</h1>
+      <p class="hero-dek"><b>灾难过去以后，人们最常说的一句话是：要是早点知道就好了。</b>早期预警做的事，就是让这句话少出现一次：提前看到风暴、提前发出警报、提前把消息送到会受灾的人手里，给一家人留出收拾东西、走上高地的时间。<span class="hd-last">可直到今天，全世界还有三分之一的人，连这一句“早点知道”都等不到。</span></p>
+    </div>
+  </div>
+
+  <div class="hero-foot">
+    <span>13°—20°S / 166°—170°E &nbsp;·&nbsp; 2015.03.13 02:20 UTC &nbsp;·&nbsp; 底图 AI 场景复原</span>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 第一场《守听》 ============ -->
+<section class="act1" id="act1" aria-label="第 1 幕：在漂移的信号上保持对准">
+  <div class="act1-stage">
+    <div class="a1room" aria-hidden="true"></div>
+    <div class="a1vig" aria-hidden="true"></div>
+    <div class="a1grain" aria-hidden="true"></div>
+    <div class="a1lamp" aria-hidden="true"></div>
+    <div class="a1rain" aria-hidden="true"></div>
+
+    <div class="a1-head">
+      <div class="a1-kick">第 1 幕 · 听</div>
+      <h2 class="a1-title">守听</h2>
+      <p class="a1-sub">2015 年 3 月 13 日 02:20，邦吉尔村。<br>今晚的警报，要从短波电台里一段一段抄下来。</p>
+      <button class="kp-skip" type="button" data-kp="act1" data-to="chap1">跳过这一幕 →</button>
+    </div>
+
+    <div class="a1tuner" id="a1tuner">
+      <div class="tn-top">
+        <span class="f">RNZI · 31 米 &nbsp;<b id="a1freq">9.80</b> MHz</span>
+        <span class="h" id="a1hintTop">拖动指针，或按住 ← →</span>
+      </div>
+
+      <div class="a1band" id="a1band" tabindex="0" role="slider"
+           aria-label="短波频率指针，左右拖动对准信号" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <div class="a1ticks" id="a1ticks" aria-hidden="true"></div>
+        <svg id="a1wave" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="a1ptr" id="a1ptr" style="left:50%"></div>
+        <div class="a1ring" id="ring" aria-hidden="true"></div>
+      </div>
+
+      <div class="a1clarity">
+        <span class="lbl">清晰度</span>
+        <div class="track"><i id="a1cbar"></i></div>
+        <span class="val"><b id="a1cval">0</b>%</span>
+      </div>
+
+      <div class="a1heard" id="a1heard">—— 还没对上 ——</div>
+
+    </div>
+
+    <div class="a1-bar">
+      <div class="a1meta">
+        <div>
+          <div class="k">已抄下</div>
+          <div class="v"><span id="a1gotnum">0</span><small> / 4</small></div>
+        </div>
+      </div>
+      <button class="a1btn" id="a1giveup" type="button" disabled>放弃这一段</button>
+      <p class="a1-hint" id="a1hint">指针停在信号峰上，<b>停稳两秒</b>，报文才听得清。</p>
+    </div>
+
+    <div class="a1sheet">
+      <h4>通报单</h4>
+      <p class="t">邦吉尔村 · 2015.03.13 · 手抄</p>
+      <div class="row"><b>强度</b><span>——</span></div>
+      <div class="row"><b>登陆时间</b><span>——</span></div>
+      <div class="row"><b>方向</b><span>——</span></div>
+      <div class="row"><b>该做什么</b><span>——</span></div>
+      <div class="ft"><span>四格</span><span>抄自 RNZI 短波</span></div>
+    </div>
+
+    <div class="a1-gate" id="a1gate">
+      <div class="in gi">
+        <div class="gi-top">
+          <span class="gi-act">第 1 幕 · 听</span>
+          <span class="gi-date">2015 · 03 · 13 · 02:20</span>
+          <span class="gi-loc">瓦努阿图 · 南太平洋 · 邦吉尔村</span>
+        </div>
+
+        <h3 class="gi-title">风暴将至</h3>
+
+        <div class="gi-type" id="a1type" aria-live="polite"></div>
+
+        <div class="gi-demo" id="a1demo">
+          <div class="gd-cap">第 1 幕 · 听 —— 拖动指针，对准信号峰；停稳两秒，报文才听得清。</div>
+          <div class="gd-band">
+            <svg viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true">
+              <path class="gd-floor" d="M0 54 H600"/>
+              <path class="gd-wave" d="M0 54 C90 54 150 54 220 54 C250 54 258 52 268 45 C284 32 292 10 310 8 C328 10 336 32 352 45 C362 52 370 54 400 54 C470 54 530 54 600 54 Z"/>
+            </svg>
+            <i class="gd-cur"></i>
+          </div>
+          <div class="gd-bar"><i></i></div>
+        </div>
+
+        <button class="gi-skip" id="a1skip" type="button">跳过 ›</button>
+        <div class="gi-acts" id="a1acts">
+          <button class="a1btn solid" id="a1start" type="button">开始第 1 幕</button>
+          <button class="kp-skip kp-skip-gate" type="button" data-kp="act1" data-to="chap1">跳过这一幕 →</button>
+        </div>
+        <div class="fin">建议戴耳机 · 全程三场，约 7 分钟</div>
+      </div>
+    </div>
+
+    <div class="a1-done" id="a1done">
+      <div class="in">
+        <h3>——</h3>
+        <p>——</p>
+        <div class="quote">——</div>
+        <div style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="a1btn solid" id="a1next" type="button">继续 →</button>
+          <button class="a1btn" id="a1again" type="button">重新再来</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="chap rv gm-locked" id="chap1">
+  <div class="chap-no">第 1 章</div>
+  <h3 class="chap-t">那一夜，只有一台短波收音机</h3>
+  <p class="chap-l">2015 年 3 月 13 日凌晨，村落几百人的姓名全部系在这一台短波收音机和酋长本·洛沃的身上。</p>
+</div>
+
+<!-- ============ 序 / PROLOGUE ============ -->
+<section class="sec dk a-rain" id="s2" data-mdb="2">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="sno">01</span>
+      <h2>邦吉尔村</h2>
+      
+    </div>
+    <p class="slead">第 1 幕里，坐在那台收音机前的人就是他 —— 邦吉尔村的酋长，本·洛沃。</p>
+
+    <div class="g row1">
+      <div class="prose rv" style="grid-column:1/7">
+        <p>帕姆登陆前的几个小时，邦吉尔村还是没有信号，危机正逐渐靠近，但却没人知道自己正在靠近悬崖边缘。</p>
+        <p>酋长本·洛沃把短波收音机调到新西兰电台，在噪声里听见气旋的消息；那条预警由斐济气象局和新西兰 MetService 做出，经 RNZI 播到太平洋上。</p>
+        <p>听完，他走了四个村子，把这件事告诉没有收到任何通知的人。据报道，那几百人正是因此活了下来。</p>
+      </div>
+
+      <figure class="plate rv d1" style="grid-column:8/13">
+        <div class="ph" style="aspect-ratio:1/1">
+          <img src="assets/s01/lovo-sq.jpg" alt="本·洛沃与家人站在邦吉尔村的屋前，手里拿着一台短波收音机">
+        </div>
+        <span class="trim tl"></span><span class="trim tr"></span><span class="trim bl"></span><span class="trim br"></span>
+        <figcaption>
+          <span class="pn">图 01</span>
+          <span class="cap">本·洛沃与家人，邦吉尔村，埃罗芒阿岛。他手里是一台短波收音机。</span>
+          <span class="src">摄影：Koroi Hawkins／RNZI</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- 交互 1：调谐 -->
+  </div>
+</section>
+
+<!-- ============ 1 / READOUT ============ -->
+
+
+<!-- ============ 二 / PAM ============ -->
+
+
+<!-- ============ 一 / 83 ISLANDS ============ -->
+
+
+<!-- 第 1 章 · 信号到不了的地方 -->
+<section class="sec dk a-sea-cold" id="s3" data-mdb="3">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="sno">02</span>
+      <h2>八十三座岛</h2>
+      
+    </div>
+    <p class="slead">为什么这样一条事关生死的警报只能靠短波传达？先看这八十三座岛：城里 4G 覆盖八成三，手机连接数接近人口的九成五；出了城，很多外岛只有 2G，或者干脆没有信号。</p>
+
+    <div class="g maprow" style="margin-top:34px">
+      <div class="mapcopy rv" style="grid-column:1/8">
+        <div class="prose">
+          <p>瓦努阿图由大约八十三座岛组成，三十多万人散在六十多个有人居住的岛上，岛与岛之间是几个小时的海路。</p>
+          <p style="margin-top:1.1em">城里这一段是通的：4G 覆盖约八成三，手机连接数接近人口的九成五。出了城，很多外岛只有 2G，或者干脆没有信号 —— 外岛基站是 0，最后十公里要靠人走。</p>
+        </div>
+      </div>
+
+      <figure class="vmap rv d1" style="grid-column:8/13">
+        <div class="grat"></div>
+        <svg class="narrow" viewBox="0 0 40 60" aria-hidden="true"><path d="M20 6 L20 46" stroke="#3A4649" stroke-width="1" fill="none"/><path d="M20 2 L26 17 L20 12 L14 17 Z" fill="#3A4649"/><text x="20" y="58" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#3A4649">N</text></svg>
+        <img src="assets/s01/vanuatu-map-night.png"
+             alt="瓦努阿图群岛地图：由北向南从托雷斯群岛到坦纳岛，含桑托、马莱库拉、彭特科斯特、埃法特">
+        <figcaption>由北向南：托雷斯群岛到坦纳岛。<br>公开行政区划图，按纸色重绘；方框为地图原有的坦纳标记。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="sec dk a-storm" id="s5" data-mdb="5">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="sno">03</span>
+      <h2>帕姆</h2>
+      
+    </div>
+    <p class="slead">你刚在噪声里监听到的「五级气旋」。那就是那一夜撞上瓦努阿图的帕姆。</p>
+
+    <div class="g">
+      <div class="prose rv" style="grid-column:1/6;align-self:center">
+        <p>帕姆是五级气旋，2015 年 3 月 13 日到 14 日扫过瓦努阿图。</p>
+        <p style="margin-top:1.1em">根据世界银行的灾后评估记，这场气旋灾害造成当地十一人死亡，十八万八千人受灾，六万五千人流离失所，损失约四亿四千七百万美元，相当于全国 GDP 的六成四。</p>
+        <p class="mnote" style="margin-top:28px">数据来源：世界银行 PDNA。</p>
+      </div>
+
+      <figure class="plate rv d1 bleed-r" style="grid-column:7/13">
+        <div class="ph" style="aspect-ratio:2281/1886;--lp:assets/s01/pam-big.jpg" id="loupeBox">
+          <img src="assets/s01/pam-big.jpg" alt="帕姆气旋卫星图：云系中心的风眼位于埃法特岛以东，瓦努阿图岛链的轮廓隐约可见">
+          <div class="loupe" id="loupe" aria-hidden="true"></div>
+        </div>
+        <span class="trim tl"></span><span class="trim tr"></span><span class="trim bl"></span><span class="trim br"></span>
+        <figcaption>
+          <span class="pn">图 02</span>
+          <span class="cap">帕姆扫过瓦努阿图。云系中心的风眼在埃法特以东，环流把整条岛链裹在里面。按住画面可以用放大镜看风眼与云带。</span>
+          <span class="src">NASA Aqua/MODIS 全幅原图 · 2015-03-13 02:20 UTC · 2281×1886</span>
+        </figcaption>
+      </figure>
+
+      
+    </div>
+
+    <div class="g" style="margin-top:64px">
+      <div class="prose rv" style="grid-column:1/7">
+        <p>而在那几个小时里，邦吉尔村能收到的确实只有短波——洛沃正是从短波里听完气旋的走向，然后一个村一个村地走。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ fax strip ============ -->
+<div class="faxband bleed" aria-hidden="false">
+  <img src="assets/s01/fax-band.jpg" alt="一张实收的太平洋地面分析传真图，纸面有扫描条纹">
+</div>
+<div class="wrap fcap">
+  <span class="kicker">RECEIVED / 0910 UTC · 热敏纸 · NOAA 真收件（介质示意）</span>
+  <span class="fx">这是当年外岛能拿到的最好的东西：一张靠短波一点点扫出来的纸。等压线、锋面、一句 DEVELOPING FORCE 12——它到得了气象局，到不了村子。</span>
+</div>
+
+<!-- ============ 第二场《写》 ============ -->
+<section class="act2 gm-locked" id="act2" aria-label="第 2 幕：把四个要素压成一句话">
+  <!-- 第 2 幕 · 介绍 -->
+  <div class="mu" id="act2gate">
+    <div class="mu-in">
+      <div class="mu-top"><span class="mu-kicker">第 2 幕 · 写</span><span class="mu-loc">同一条预警 · 说给村里人听</span></div>
+      <h3 class="mu-title">即便能够发短信，真的能起到预警效果吗？</h3>
+      <div class="mu-type" id="act2type" aria-live="polite"></div>
+      <div class="mu-demo">
+        <div class="mu-d-cap">看右边三类人的进度条 —— 谁听懂了，谁没听懂。</div>
+        <div class="mu-d-bars">
+          <div><span>老妇人</span><i style="width:0%"></i></div>
+          <div><span>渔民</span><i style="width:0%"></i></div>
+          <div><span>带孩子的母亲</span><i style="width:0%"></i></div>
+        </div>
+      </div>
+      <div class="mu-acts"><button class="mu-btn" type="button" data-close="act2gate">开始第 2 幕</button><button class="kp-skip kp-skip-gate" type="button" data-kp="act2" data-to="chap2">跳过这一幕 →</button></div>
+    </div>
+  </div>
+
+  <div class="act2-inner wrap">
+    <div class="a2-head">
+      <div class="a2-kick">第 2 幕 · 写</div>
+      <h2 class="a2-title">即便能够发短信，真的能起到预警效果吗？</h2>
+      <p class="a2-sub">把抄来的报文写成一句村里人听得懂的话。<br>
+        一条短信中文 70 格，英文折 160 个字符。写不下所有事，得挑。</p>
+      <button class="kp-skip" type="button" data-kp="act2" data-to="chap2">跳过这一幕 →</button>
+    </div>
+
+    <div class="a2-grid">
+      <!-- 左：气象台通稿 -->
+      <div class="a2-src">
+        <div class="a2-src-h">气象台通稿 · 英文</div>
+        <pre class="a2-src-b">TROPICAL CYCLONE WARNING
+CATEGORY 5 SYSTEM
+TRACKING SOUTHWEST AT 15 KM/H
+DAMAGING WINDS AND STORM SURGE
+ALL VESSELS REMAIN IN PORT
+LOW-LYING COASTAL AREAS
+MOVE TO HIGHER GROUND</pre>
+        <div class="a2-src-f">术语对照：CATEGORY 5＝五级 · STORM SURGE＝海水会漫上来 · LOW-LYING＝低洼</div>
+      </div>
+
+      <!-- 中：写作区 -->
+      <div class="a2-write">
+        <div class="a2-write-h">
+          <span>你要发出去的短信</span>
+          <span class="a2-count"><b id="a2count">0</b> / 70</span>
+        </div>
+        <textarea id="a2text" class="a2-ta" maxlength="70" spellcheck="false"
+          placeholder="用村里人的话说：风什么时候来、往哪去、要做什么。"></textarea>
+        <div class="a2-picks" id="a2picks">
+          <div class="a2-picks-t">词条 · 点一下加进去，再点一下拿出来 <b>（已选 <span id="a2pickn">0</span> 条）</b></div>
+          <div class="a2-chips">
+            <button type="button" data-frag="风今晚十点前后从西北边压过来">风今晚十点前后从西北边压过来</button>
+            <button type="button" data-frag="CATEGORY 5 强热带气旋系统">CATEGORY 5 强热带气旋系统</button>
+            <button type="button" data-frag="带孩子和老人上村子后面的高地">带孩子和老人上村子后面的高地</button>
+            <button type="button" data-frag="中心气压 920 百帕">中心气压 920 百帕</button>
+            <button type="button" data-frag="船拖上岸，绑在椰树上">船拖上岸，绑在椰树上</button>
+            <button type="button" data-frag="注意防晒，减少户外活动">注意防晒，减少户外活动</button>
+            <button type="button" data-frag="留在原地，等待进一步通知">留在原地，等待进一步通知</button>
+            <button type="button" data-frag="别待在铁皮屋里">别待在铁皮屋里</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右：三类听众 -->
+      <div class="a2-aud">
+        <div class="a2-aud-h">谁听懂了</div>
+
+        <div class="a2-person" data-p="old">
+          <div class="a2-p-top"><span class="a2-p-n">老妇人</span><span class="a2-p-v" id="a2v-old">0%</span></div>
+          <div class="a2-p-bar"><i id="a2b-old"></i></div>
+          <div class="a2-p-need">她要听见：<b>去哪儿躲</b></div>
+        </div>
+
+        <div class="a2-person" data-p="fish">
+          <div class="a2-p-top"><span class="a2-p-n">渔民</span><span class="a2-p-v" id="a2v-fish">0%</span></div>
+          <div class="a2-p-bar"><i id="a2b-fish"></i></div>
+          <div class="a2-p-need">他要听见：<b>船怎么办</b></div>
+        </div>
+
+        <div class="a2-person" data-p="mom">
+          <div class="a2-p-top"><span class="a2-p-n">带孩子的母亲</span><span class="a2-p-v" id="a2v-mom">0%</span></div>
+          <div class="a2-p-bar"><i id="a2b-mom"></i></div>
+          <div class="a2-p-need">她要听见：<b>孩子怎么带</b></div>
+        </div>
+
+        <div class="a2-warn" id="a2warn"></div>
+      </div>
+    </div>
+
+    <div class="a2-bar">
+      <button class="a2btn solid" id="a2send" type="button" disabled>发出去 →</button>
+      <span class="a2-hint" id="a2hint">从下面挑词条，凑成一句话。右边会显示谁听懂了。</span>
+    </div>
+  </div>
+
+  <!-- 送出后的结果 -->
+  <div class="a2-done" id="a2done">
+    <div class="a2-done-in">
+      <div class="a2-done-r" id="a2res"></div>
+
+      <!-- 送达回执 -->
+      <div class="a2-rcpt">
+        <div class="a2-rcpt-h">送达回执 · 02:50</div>
+        <ul class="a2-rcpt-l">
+          <li class="ok"><b>首都维拉港</b><span>已送达</span></li>
+          <li class="mid"><b>埃罗芒阿岛 · 三个村子</b><span>已送达</span></li>
+          <li class="bad"><b>埃罗芒阿岛 · 一个村子</b><span>基站断电，一条都没发出去</span></li>
+        </ul>
+        <p class="a2-rcpt-n">预警短信终于发出去了，但却不等于有人动起来。<br>
+          收到的人很少，读得懂的人就更少了。</p>
+      </div>
+      <div class="a2-done-btns">
+        <button class="a2btn solid" id="a2next" type="button">继续 →</button>
+        <button class="a2btn" id="a2again" type="button">重写</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="chap rv gm-locked" id="chap2">
+  <div class="chap-no">第 2 章</div>
+  <h3 class="chap-t">预警信息说给谁听</h3>
+  <p class="chap-l">你写下的那句话，上限是 70 个汉字。真实的预警短信也有一条规矩：160 个字符。在瓦努阿图，写它的是五个岛上的六名通讯员。</p>
+</div>
+
+<!-- ============ 四 / 160 ============ -->
+<section class="sec dk a-desk-dark" id="s9" data-mdb="9">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="sno">04</span>
+      <h2>妇女预警网络</h2>
+      
+    </div>
+
+    <div class="g">
+      <div class="prose rv" style="grid-column:1/7">
+        <p>你刚才那三位听众 —— 老妇人、渔民、带孩子的母亲 —— 正是这个网络每天写短信时想着的人。Flora Vano 是 ActionAid 瓦努阿图的国家经理，也是妇女预警网络 Women Wetem Weta 的协调人。这个网络有大约五千名妇女，分布在五个岛，预警短信限制在一百六十个字符（折成中文约 70 格），由六名受过训练的通讯员写成村里人听得懂的话，再经社区联络点传给没有手机的家庭。Vano 说，很多妇女收不到气象局的信息，“那些语言太科学、太技术了”，她们熟悉的是庄稼、天气、孩子和家。</p>
+      </div>
+      <figure class="plate rv d1" style="grid-column:8/13">
+        <div class="ph" style="aspect-ratio:4/3">
+          <img src="assets/s01/weaver-1200.jpg" alt="瓦努阿图北彭特岛，一位妇女坐在屋檐下编草席">
+        </div>
+        <span class="trim tl"></span><span class="trim tr"></span><span class="trim bl"></span><span class="trim br"></span>
+        <figcaption>
+          <span class="pn">图 04</span>
+          <span class="cap">瓦努阿图北彭特岛，一位妇女在编草席。妇女预警网络的通讯员分布在五个岛。</span>
+          <span class="src">瓦努阿图旅游局 / Vanuatu Tourism Office</span>
+        </figcaption>
+      </figure>
+    </div>
+
+  </div>
+</section>
+
+
+
+<div class="chap rv gm-locked" id="chap3">
+  <div class="chap-no">第 3 章</div>
+  <h3 class="chap-t">最后一公里，断在哪</h3>
+  <p class="chap-l">有的村子收不到短信，有的村收到了也没动。下面这两件事，说明预警为什么常常停在最后一公里。</p>
+</div>
+
+<!-- ============ 三 / HAROLD ============ -->
+<section class="sec dk a-window" id="s7" data-mdb="7" style="padding-bottom:0">
+  <div class="wrap sheadwrap">
+    <div class="shead rv">
+      <span class="sno">05</span>
+      <h2>最后十公里</h2>
+      
+    </div>
+    <p class="slead">2020 年 4 月，同样的事又发生了一次 —— 这一次，连电话都打不通了。</p>
+  </div>
+
+  <div class="band bleed" id="bandHarold">
+    <img src="assets/s01/harold-band.jpg" alt="哈罗德气旋的卫星云图，风眼清晰">
+    <div class="bc">
+      <div class="wrap">
+        <div>
+          <div class="bt">哈罗德的眼睛<br>正对着桑托</div>
+          <div class="bs">2020.04.06 · SUOMI NPP / VIIRS · 南纬 15°</div>
+        </div>
+        <div class="cap2">
+          <b>图 03</b>
+          哈罗德登陆前后。桑托、马勒库拉、五旬节三座岛，通信同时中断。
+          <br><br>
+          NASA Worldview / VIIRS，公共领域。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="g">
+      <div class="prose rv" style="grid-column:1/7">
+        <p>2020 年 4 月，哈罗德登陆。受灾最重的桑托、马勒库拉、五旬节三座岛，通信同时中断，运营商沃达丰确认与多岛失联；卢甘维尔五到七成建筑受损，全国约九万九千五百人流离失所，与此同时新冠疫情正在关闭边境。</p>
+      </div>
+      <div class="mnote rv d1" style="grid-column:9/12;align-self:end">
+        <b>两件事同时发生</b><br>
+        气旋在海上，疫情在边境。救灾物资还在机场，就先要过检疫。
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec tight dk a-dawn-2" id="s10" data-mdb="10">
+  <div class="wrap">
+    <p class="slead solo">有的村子收到了短信，也没当回事。为什么？2020 年的一项研究给出了答案。</p>
+    <div class="g">
+      <div class="prose rv" style="grid-column:1/8">
+        <p>2020 年新冠疫情期间，这个网络用比斯拉马语向五个岛超过七万七千人发过防疫短信。2020 年发表的一项对照研究走访了帕姆期间三个岛的九个社区，发现所有社区都“广泛听到”了预警，但参与过长期减灾项目的社区理解更深、信任更高、行动更早。从听到到真正行动，中间还隔着语言和信任。</p>
+      </div>
+      <aside class="rv d1" style="grid-column:9/13">
+        <figure class="vphoto">
+          <img src="assets/s01/village-1600.jpg" alt="瓦努阿图一个村子里的编织竹屋与村民">
+        </figure>
+        <div class="nh">接下来的差别不在耳朵，在信任。</div>
+        <div class="vsrc">资料图 · 瓦努阿图的一个村子，不是研究走访的九个社区之一</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+<!-- ============ 第三场《中国来了》 ============ -->
+<section class="act4 gm-locked" id="act4" aria-label="第 3 幕：中国来了">
+  <!-- 第 3 幕 · 介绍 -->
+  <div class="mu" id="act4gate">
+    <div class="mu-in">
+      <div class="mu-top"><span class="mu-kicker">第 3 幕 · 中国来了</span><span class="mu-loc">2015 — 2025 · 这十年</span></div>
+      <h3 class="mu-title">这么多的难处，我们能做些什么？</h3>
+      <div class="mu-type" id="act4type" aria-live="polite"></div>
+      <div class="mu-demo">
+        <div class="mu-d-cap">年份标在时间轴上，每一格先写着当年的难处。</div>
+        <div class="mu-d-tl">
+          <span><b>2015</b><i></i></span><span><b>2018</b><i></i></span><span><b>2024</b><i></i></span><span><b>2025.7</b><i></i></span><span><b>2025.10</b><i></i></span>
+        </div>
+      </div>
+      <div class="mu-acts"><button class="mu-btn" type="button" data-close="act4gate">开始第 3 幕</button><button class="kp-skip kp-skip-gate" type="button" data-kp="act4" data-to="chap4">跳过这一幕 →</button></div>
+    </div>
+  </div>
+
+  <div class="act4-stage">
+    <div class="act4-bg" aria-hidden="true"></div>
+    <div class="act4-inner wrap">
+
+      <div class="a4-head">
+        <div class="a4-kick">第 3 幕 · 中国来了</div>
+        <h2 class="a4-title">这么多的难处，我们能做些什么？</h2>
+        <p class="a4-sub">时间轴上每一格写着一个当年碰到的难处。把下面对得上的那张中国行动，放到那一格。</p>
+        <button class="kp-skip" type="button" data-kp="act4" data-to="chap4">跳过这一幕 →</button>
+      </div>
+
+      
+
+      <div class="a4-board">
+        <div class="a4-tlabel">时间线</div>
+        <div class="a4-tl" id="a4tl"></div>
+        <div class="a4-tlabel always">持续在做 · 不标年份</div>
+        <div class="a4-al" id="a4al"></div>
+      </div>
+
+      <div class="a4-pool" id="a4pool"></div>
+
+      <div class="a4-msg" id="a4msg">把卡片放到对得上的那一格 —— 也可以先点卡，再点那一格。</div>
+
+      <div class="a4-facts" id="a4facts">
+      </div>
+
+
+      <div class="a4-foot">
+        <div class="a4-btns">
+          <button class="a4btn" id="a4again" type="button">再来一遍</button>
+          <button class="a4btn solid" id="a4next" type="button">继续 →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="chap rv gm-locked" id="chap4">
+  <div class="chap-no">第 4 章</div>
+  <h3 class="chap-t">它能救多少命，它被给了多少钱</h3>
+  <p class="chap-l">把镜头拉远。一个能救命的系统，和世界给它的价码。</p>
+</div>
+
+<!-- ============ 06 / 预警的价码 ============ -->
+<section class="dark sec s-night" id="s11" data-mdb="11">
+  <div class="bgfax"><img src="assets/s01/fax-1600.jpg" alt="" aria-hidden="true"></div>
+  <svg class="bgiso" id="isoDark" viewBox="0 0 1440 1200" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="sno">06</span>
+      <h2>预警的价码</h2>
+    </div>
+    <p class="slead">同一件事，两本账：一本记着它能救多少人，一本记着世界愿意为它花多少钱。</p>
+
+    <div class="pr rv">
+      <div class="pr-p">
+        <div class="pr-k">它有多重要<em>WHAT IT SAVES</em></div>
+        <div class="pr-big">
+          <b>43<u>%</u></b>
+          <span>小岛屿发展中国家的<br>多灾种预警覆盖率</span>
+        </div>
+        <div class="pr-bars">
+          <div class="pr-b"><span>小岛屿国家</span><i style="--w:43%"></i><b>43</b></div>
+          <div class="pr-b pr-b-g"><span>全球</span><i style="--w:60%"></i><b>60</b></div>
+        </div>
+        <p class="pr-note">预警系统完善的国家，灾害相关死亡率比系统薄弱的国家低约六倍。</p>
+      </div>
+
+      <div class="pr-p pr-cost">
+        <div class="pr-k">它被给了多少<em>WHAT IT GETS</em></div>
+        <div class="pr-big">
+          <b><u>$</u>0.50</b>
+          <span>摊到每个人头上，每年<br>联合国全民早期预警倡议（EW4All）</span>
+        </div>
+        <div class="pr-rows">
+          <div class="pr-row"><span>全民早期预警倡议的目标<small>到这一年，覆盖地球上的每一个人</small></span><b>2027</b></div>
+          <div class="pr-row"><span>EW4All · 2023—2027<small>五年所需</small></span><b>31 亿美元</b></div>
+          <div class="pr-row"><span>澳大利亚广播公司 · 2017<small>关掉太平洋短波，一年省下</small></span><b>190 万澳元</b></div>
+        </div>
+        <p class="pr-note">短波这条通道的存废，在这个地区一直按这样的量级被计算。</p>
+      </div>
+    </div>
+
+    <div class="mnote pr-foot">43% 与 60% 出自 UNDRR 与 WMO《2025 年全球多灾种早期预警系统现状报告》，2025 年 11 月发布。小岛屿国家五年来仍是覆盖率最低的一组。</div>
+  </div>
+</section>
+
+<!-- ============ 七 / CLOSING ============ -->
+<section class="closing" id="s14" data-mdb="14">
+  <svg class="dots" id="closingDots" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="wrap">
+    <p class="q end-type" id="endType" aria-live="polite"></p>
+    <div class="sig"><i></i><span>风暴将至 · 一条预警的最后十公里</span></div>
+  </div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section class="sources s-deep" id="s15" data-mdb="15">
+  <div class="wrap">
+    <h2>来源与口径</h2>
+
+    <div class="srcgrid">
+      <div class="srcrow"><span class="i">01</span><span class="c"><b>帕姆灾损四数字</b>：11 死 / 18.8 万受灾 / 6.5 万流离失所 / 4.47 亿美元≈64% GDP。<em>世界银行 PDNA，2015</em></span></div>
+      <div class="srcrow"><span class="i">02</span><span class="c"><b>邦吉尔村与四个村子</b>：洛沃用短波收到 RNZI 的气旋消息后步行走访。“数百人获救”为 RNZ 单方表述。<em>RNZ / RNZI 报道</em></span></div>
+      <div class="srcrow"><span class="i">03</span><span class="c"><b>预警来源</b>：2015 年那条预警由斐济气象局与新西兰 MetService 做出，经 RNZI 播出；非瓦努阿图本国系统，非中国系统。</span></div>
+      <div class="srcrow"><span class="i">04</span><span class="c"><b>43% / 60% / 六倍死亡率</b>：小岛屿发展中国家多灾种预警覆盖率 43%，全球 60%；预警完善国家灾害相关死亡率低约六倍。<em>UNDRR &amp; WMO，Global Status of MHEWS 2025，2025-11</em></span></div>
+      <div class="srcrow"><span class="i">05</span><span class="c"><b>31 亿美元 / 每人每年五毛</b>：EW4All 2023—2027 五年所需资金与人均折算。<em>联合国 EW4All 执行计划</em></span></div>
+      <div class="srcrow"><span class="i">06</span><span class="c"><b>190 万澳元</b>：ABC 关闭太平洋短波服务时“估计每年节省”的金额，为 ABC 估算，非审计数。<em>澳大利亚 DFAT 广播评估报告 / ABC，2017</em></span></div>
+      <div class="srcrow"><span class="i">07</span><span class="c"><b>哈罗德与三座岛失联</b>：2020 年 4 月，桑托、马勒库拉、五旬节通信同时中断；卢甘维尔 50—70% 建筑受损；约 9.95 万人流离失所。<em>WMO / 运营商沃达丰确认</em></span></div>
+      <div class="srcrow"><span class="i">08</span><span class="c"><b>妇女网络与 160 字符</b>：约 5,000 名妇女、5 个岛、6 名通讯员、160 字符上限；疫情期间以比斯拉马语覆盖 7.7 万人。<em>ActionAid / Flora Vano 采访</em></span></div>
+      <div class="srcrow"><span class="i">09</span><span class="c"><b>9 个社区的研究</b>：3 个岛 9 个社区全部“广泛听到”预警；参与长期减灾项目者理解更深、信任更高、行动更早。<em>Regional Environmental Change 20(1)，2020-02-14</em></span></div>
+      <div class="srcrow"><span class="i">10</span><span class="c"><b>中国项目</b>：2018 年卢甘维尔水位站；2025-07-21 二期海洋联合观测站，10 项参数，培训 20 余名技术人员；风云卫星接收站；10 万美元现汇与 35 吨物资。<em>公开报道汇总，2025—2026</em></span></div>
+    </div>
+
+    <div class="credits">
+      <div class="cr"><b>图 01</b>本·洛沃与家人，邦吉尔村。摄影 Koroi Hawkins／RNZI。</div>
+      <div class="cr"><b>图 02</b>帕姆，NASA Aqua/MODIS，2015-03-13 02:20 UTC，经联合国转载。</div>
+      <div class="cr"><b>图 03</b>哈罗德，NASA Worldview / Suomi NPP VIIRS，2020-04-06，公共领域。</div>
+      <div class="cr"><b>图 04</b>北彭特岛编草席的妇女。Vanuatu Tourism Office。</div>
+      <div class="cr"><b>底纹</b>NOAA OPC 太平洋地面分析传真（介质示意，非帕姆当日图）；NOAA radiofax 实收扫描。</div>
+      <div class="cr"><b>说明</b>83 颗珠子的岛链为示意排布；接力交互中的分钟数为示意；本页为课程作业，非公开发布。</div>
+    </div>
+
+    
+
+    <div class="foot">
+      <a class="back" href="../../index.html"><s></s>回到地图</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="story-01.js?v=21"></script>
+<script src="story-01-act1.js?v=61"></script>
+<script src="story-01-act2.js?v=61"></script>
+<script src="story-01-act4.js?v=61"></script>
+<script src="story-01-mu.js?v=2"></script>
+<script src="story-01-end.js?v=2"></script>
+<script src="story-01-skip.js?v=1"></script>
+<script src="story-01-flow.js?v=8"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

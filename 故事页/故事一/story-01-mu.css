@@ -1,0 +1,80 @@
+/* ============================================================
+   「幕」介绍层 —— 每场游戏前的一屏说明
+   第 1 幕沿用第一场原有的 a1-gate；第 2/3/4 幕用这里的 .mu
+   ============================================================ */
+.mu{
+  position:fixed;inset:0;z-index:120;display:none;
+  background:radial-gradient(70% 60% at 50% 40%,rgba(8,18,24,.97),rgba(3,8,11,.995) 78%);
+  padding:40px 22px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+.mu.on{display:grid;place-content:center}
+.mu-in{max-width:52em;width:100%;text-align:left}
+
+.mu-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  font:10px/1 var(--mono);letter-spacing:.2em;color:rgba(240,199,128,.78);
+  border-bottom:1px solid rgba(240,199,128,.22);padding-bottom:12px}
+.mu-kicker{color:rgba(240,199,128,.9)}
+.mu-loc{color:rgba(242,234,218,.45)}
+
+.mu-title{margin:20px 0 0;font:600 clamp(28px,4vw,48px)/1.2 var(--serif);
+  letter-spacing:.05em;color:#F7F1E2}
+
+.mu-type{margin:18px 0 0;min-height:9.2em;font:400 15px/1.95 var(--serif);
+  color:rgba(242,234,218,.86)}
+.mu-type p{margin:0 0 8px}
+.mu-cur{display:inline-block;width:.45em;height:1em;background:#F0C780;
+  vertical-align:-.12em;margin-left:3px;animation:muCaret 1s steps(1) infinite}
+@keyframes muCaret{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+/* 玩法示意 */
+.mu-demo{margin:14px 0 0;opacity:0;transition:opacity .6s}
+.mu-demo.on{opacity:1}
+.mu-d-cap{font:400 12.5px/1.8 var(--serif);color:rgba(242,234,218,.6)}
+
+/* 第 2 幕：三条理解度条 */
+.mu-d-bars{margin-top:10px;max-width:420px}
+.mu-d-bars div{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:12px;margin:8px 0}
+.mu-d-bars span{font:600 12px/1 var(--serif);color:rgba(242,234,218,.8)}
+.mu-d-bars i{display:block;height:4px;background:linear-gradient(90deg,#F0C780,#FFE9BF);
+  transform-origin:left;animation:muBar 2.4s ease-in-out infinite}
+.mu-d-bars div:nth-child(2) i{animation-delay:.5s}
+.mu-d-bars div:nth-child(3) i{animation-delay:1s}
+@keyframes muBar{0%{transform:scaleX(.05)}45%{transform:scaleX(1)}80%{transform:scaleX(1)}100%{transform:scaleX(.05)}}
+
+/* 第 3 幕：一条路 */
+.mu-d-path{display:flex;align-items:center;gap:0;margin-top:12px;max-width:420px}
+.mu-dp-dot{width:10px;height:10px;border-radius:50%;background:rgba(240,199,128,.9);
+  flex:none;box-shadow:0 0 10px rgba(240,199,128,.6)}
+.mu-d-path i{flex:1;height:1px;background:rgba(240,199,128,.5);
+  transform-origin:left;animation:muLine 2.6s linear infinite}
+.mu-d-path i:nth-of-type(2){animation-delay:.4s}
+.mu-d-path i:nth-of-type(3){animation-delay:.8s}
+@keyframes muLine{0%{transform:scaleX(0);opacity:.2}60%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:.4}}
+
+/* 第 4 幕：小时间轴 */
+.mu-d-tl{display:flex;gap:10px;margin-top:12px;max-width:560px}
+.mu-d-tl span{flex:1;display:flex;flex-direction:column;gap:8px}
+.mu-d-tl b{font:600 12px/1 var(--mono);letter-spacing:.04em;color:#F0C780}
+.mu-d-tl i{display:block;height:1px;background:rgba(240,199,128,.55);
+  transform-origin:left;animation:muLine 2.6s linear infinite}
+.mu-d-tl span:nth-child(2) i{animation-delay:.3s}
+.mu-d-tl span:nth-child(3) i{animation-delay:.6s}
+.mu-d-tl span:nth-child(4) i{animation-delay:.9s}
+.mu-d-tl span:nth-child(5) i{animation-delay:1.2s}
+
+.mu-acts{margin-top:20px;display:flex;gap:12px;align-items:center;
+  opacity:0;pointer-events:none;transition:opacity .5s}
+.mu-acts.on{opacity:1;pointer-events:auto}
+.mu-btn{padding:12px 26px;border:1px solid #F0C780;background:#F0C780;color:#0A1418;
+  font:700 12px/1 var(--mono);letter-spacing:.14em;cursor:pointer;transition:.2s}
+.mu-btn:hover{background:#FFDDA0}
+.mu-fin{margin-top:16px;font:9px/1.9 var(--mono);letter-spacing:.14em;color:rgba(242,234,218,.32)}
+
+/* 第 1 幕的“第 1 幕 · 听”小标 */
+.act1 .a1-gate .gi-act{color:rgba(240,199,128,.9)}
+
+@media (max-width:640px){
+  .mu{padding:26px 16px}
+  .mu-type{min-height:12em;font-size:14px}
+  .mu-d-bars div{grid-template-columns:90px 1fr}
+}

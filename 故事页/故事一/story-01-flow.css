@@ -1,0 +1,26 @@
+/* ============================================================
+   四场串联：完成一场，才出现下一场
+   —— 不碰 story-01.js / story-01.css，只负责显隐与滚动
+   ============================================================ */
+.gm-locked{display:none !important}
+
+/* 场次之间露出的一小段过渡：让下一场"长出来"而不是"跳出来" */
+@keyframes gmRise{
+  from{opacity:0;transform:translateY(26px)}
+  to{opacity:1;transform:none}
+}
+.gm-appear{animation:gmRise .85s cubic-bezier(.22,.7,.3,1) both}
+@media (prefers-reduced-motion:reduce){
+  .gm-appear{animation:none}
+}
+
+/* 锁住时页尾留一条静默的提示，避免用户以为页面到底了 */
+.gm-end-note{
+  padding:64px 0 96px;text-align:center;
+  font:10px/1.9 var(--mono);letter-spacing:.2em;
+  color:rgba(242,234,218,.26);
+}
+.gm-end-note b{display:block;margin-bottom:10px;color:rgba(240,199,128,.5);font-weight:400}
+
+/* 装饰性的英文副题一律不显示：它们只是把中文标题再翻一遍，没有信息 */
+.shead .en,.nodes .en{display:none !important}
