@@ -377,7 +377,7 @@
   });
 
   /* 四个故事各自的页面（做好的有链接，没做好的给提示） */
-  var STORY_URL = ["故事页/故事一/story-01.html", "", "", ""];
+  var STORY_URL = ["story01/", "", "", ""];
 
   var tmr = null;
   function toast(m) {
