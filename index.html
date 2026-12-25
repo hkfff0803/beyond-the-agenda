@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>议程之外·谁在点亮全球南方国家</title>
+<meta name="description" content="以 2008—2025 年二十届 G20 领导人峰会为线索：哪些发展议题被写进议程，哪些至今仍在光外。">
+<link rel="stylesheet" href="style.css?v=75">
+<noscript><style>.hm-lead.anim .ln{opacity:1;transform:none;filter:none;pointer-events:auto}</style></noscript>
+</head>
+<body>
+<div class="rule-top"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
+
+<nav class="nav">
+  <div class="in">
+    <div class="logo"><b>议程之外</b><span>BEYOND THE AGENDA</span></div>
+    <ul>
+      <li><a href="#atlas"><i>01</i>背光的世界</a></li>
+      <li><a href="#puzzle"><i>02</i>把光递过去</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="sec" id="atlas">
+  <div class="wrap">
+    <div class="hm-head">
+      <h1 class="hm-sr">议程之外·谁在点亮全球南方国家</h1>
+      <div class="hm-kicker">G20 · 2008—2025 · 二十届峰会宣言</div>
+      <button class="hm-skip" id="hmSkip" type="button" hidden>跳过动画 ↓</button>
+
+      <div class="hm-lead anim" id="hmLead">
+        <p class="hm-lead-p"><span class="ln">据统计，全球有 21 亿人还在烧柴做饭，</span><span class="ln">屋里的烟尘每年造成约 320 万人过早死亡。</span><span class="ln">这个全球性议题的名字叫<span class="ink">「清洁炊事」</span>。</span><span class="ln">然而，这个影响了 21 亿人的问题，</span><span class="ln">在二十届 G20 峰会中，只草草出现过<span class="red">三次</span>。</span></p>
+        <p class="hm-lead-p"><span class="ln">从 2008 年到 2025 年，二十届峰会留下二十份《领导人宣言》，</span><span class="ln">正文合计 2,569 段、15.4 万词。</span><span class="ln">像「清洁炊事」这样很重要却被放在议程边缘的议题，</span><span class="ln">我们找了最典型的 20 个。</span><span class="ln">二十届宣言里，写到这二十处议题的段落加起来，</span><span class="ln">只有 148 段、约 2 万词，仅占全文的 13%。</span></p>
+        <a class="hm-cue ln" href="#mapbox" aria-label="把手电移进地图">
+          <span class="cue-line" aria-hidden="true"></span>
+          <span class="cue-btn"><span>把手电移进地图</span><i aria-hidden="true">↓</i></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="mapbox" id="mapbox">
+      <div class="mapbar">
+        <span id="modeLabel">光所不及的暗角</span>
+        <span class="r">
+          <span id="counter">照到 0 / 20</span>
+          <button class="btn red" id="toggle" style="padding:7px 16px;font-size:11.5px">开灯</button>
+        </span>
+      </div>
+
+      <div class="stage" id="stage">
+        <svg id="map" viewBox="0 0 1000 394" preserveAspectRatio="xMidYMid meet"
+             role="img" aria-label="世界地图，标注二十届 G20 领导人峰会与二十处较少被讨论的发展议题">
+          <rect class="ocean" x="0" y="0" width="1000" height="394"></rect>
+          <g class="grid" id="grid"></g>
+          <path class="land" d=""></path>
+          <g class="layer-light" id="layerLight"></g>
+          <g class="layer-dark" id="layerDark"></g>
+        </svg>
+
+        <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+        <div class="torch" id="torch"></div>
+        <div class="hint" id="hint">把手电移进地图，找一找哪几处几乎没被照到</div>
+
+      </div>
+
+      <div class="pcard" id="pcard">
+          <div class="hd"><span id="pno">NO.—</span>
+            <button class="x" id="pclose" aria-label="关闭">×</button></div>
+          <div class="bd" id="pbody"></div>
+        </div>
+
+      <div class="detail" id="detail">
+        <div>
+          <div class="tag" id="i-tag">—</div>
+          <h3 id="i-name">把光移到地图上</h3>
+          <div class="en" id="i-en">—</div>
+        </div>
+        <div><div class="k">议题说明</div><p class="desc" id="i-desc">—</p></div>
+        <div><div class="k">影响人口 · 地区</div><div class="v sm" id="i-scale">—</div></div>
+        <div><div class="k">二十年曲线</div>
+          <svg class="spark" id="i-spark" viewBox="0 0 150 56" preserveAspectRatio="none"></svg></div>
+      </div>
+    </div>
+
+    <div class="hm-go" id="hmGo">
+      <div class="hm-go-main">
+        <h3 class="hm-go-h">这二十处议题，<br>都发生在<em>南方国家</em></h3>
+        <p class="hm-go-t">这些国家大多不在 G20 的谈判桌上，因为种种原因，与他们有关的议题大多难以被国际看见。<br>所幸，也有人正努力把话筒和手电<b>递过去</b>。</p>
+        <a class="hm-go-btn" href="#puzzle"><span>把光递过去</span><i>↓</i></a>
+      </div>
+      <div class="hm-go-side">
+        <div class="hm-go-cap"><span>地区</span><span>议题数</span></div>
+        <ul class="hm-go-reg">
+          <li><span class="nm">非洲</span><i class="track"><b style="--w:100%"></b></i><b class="no">9</b></li>
+          <li><span class="nm">南亚</span><i class="track"><b style="--w:44.4%"></b></i><b class="no">4</b></li>
+          <li><span class="nm">拉美与加勒比</span><i class="track"><b style="--w:33.3%"></b></i><b class="no">3</b></li>
+          <li><span class="nm">东南亚</span><i class="track"><b style="--w:22.2%"></b></i><b class="no">2</b></li>
+          <li><span class="nm">太平洋岛国</span><i class="track"><b style="--w:11.1%"></b></i><b class="no">1</b></li>
+          <li><span class="nm">中东</span><i class="track"><b style="--w:11.1%"></b></i><b class="no">1</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="legend" style="display:flex;justify-content:space-between;gap:20px;
+      flex-wrap:wrap;margin-top:12px;font-size:11px;color:var(--gray);font-weight:600">
+      <span>数据来源：G20 信息中心（多伦多大学 G20 研究组）</span>
+    </div>
+  </div>
+</section>
+
+<section class="pz" id="puzzle" aria-label="拼图：把光递过去">
+  <div class="pz-wrap">
+
+    <div class="pz-left">
+      <div class="pz-head">
+        <div class="pz-kicker"><span class="no" id="pzStep">01</span>PUZZLE · 把光递过去</div>
+        <h2>选择匹配的照片，探索对应的故事</h2>
+        <p class="pz-task" id="pzTask">故事一 · 太平洋岛国的风暴</p>
+      </div>
+
+      <div class="pz-slots">
+        <div class="pz-slot" data-kind="dark"><span class="slot-t">看见前 · 没被写进议程</span></div>
+        <div class="pz-slot" data-kind="light"><span class="slot-t">看见后 · 正在发生的改变</span></div>
+      </div>
+
+      <p class="pz-quote" id="pzQuote"></p>
+      <p class="pz-msg" id="pzMsg"></p>
+
+      <div class="pz-pool" id="pzPool"></div>
+
+      <div class="pz-foot">
+        <div class="pz-energy" id="pzEnergy" aria-label="能量条"><i></i><i></i><i></i><i></i></div>
+        <button class="pz-reset" id="pzReset" type="button">放回</button>
+        <button class="pz-next" id="pzNext" type="button">下一关</button>
+        <a class="pz-enter" id="pzEnter" href="#" hidden>进入这个故事 →</a>
+      </div>
+    </div>
+
+    <div class="pz-right">
+      <svg class="pz-map" id="pzMap" role="img" aria-label="暗地图：沉睡的中国与四个待点亮坐标"></svg>
+      <ol class="pz-progress" id="pzProgress">
+        <li data-i="0">
+          <span class="pm-cover"><i style="background-image:url(images/cards/s1-light.jpg)"></i></span>
+          <span class="pm-txt"><b>太平洋岛国 · 风暴</b><em class="pm-lock">未点亮 · 先拼这个故事</em><em class="pm-open">已点亮 · 进入故事 →</em></span>
+        </li>
+        <li data-i="1">
+          <span class="pm-cover"><i style="background-image:url(images/cards/s2-light.jpg)"></i></span>
+          <span class="pm-txt"><b>马达加斯加 · 稻田</b><em class="pm-lock">未点亮 · 先拼这个故事</em><em class="pm-open">已点亮 · 进入故事 →</em></span>
+        </li>
+        <li data-i="2">
+          <span class="pm-cover"><i style="background-image:url(images/cards/s3-light.jpg)"></i></span>
+          <span class="pm-txt"><b>赞比亚 · 预算</b><em class="pm-lock">未点亮 · 先拼这个故事</em><em class="pm-open">已点亮 · 进入故事 →</em></span>
+        </li>
+        <li data-i="3">
+          <span class="pm-cover"><i style="background-image:url(images/cards/s4-light.jpg)"></i></span>
+          <span class="pm-txt"><b>刚果（金）· 矿石</b><em class="pm-lock">未点亮 · 先拼这个故事</em><em class="pm-open">已点亮 · 进入故事 →</em></span>
+        </li>
+      </ol>
+      <div class="pz-caption on idle" id="pzCaption"><p class="c2">拼对两张卡，这里会亮起一条金线。</p></div>
+    </div>
+
+      <div class="pz-finale" id="pzFinale">
+        <div>
+          <h3>从被看见，到被回应。</h3>
+          <p class="f1">在世界宏大的议事厅里，议程表总是有限的。但中国始终是全球南方的一员，致力于做那个放大器，让更多的「边缘」，走向共识的「中心」。</p>
+          <p class="f2">真正的议程，不仅写在纸面上，更写在每一个普通人的生活里。</p>
+          <button class="pz-again" id="pzAgain" type="button">重新体验一遍 →</button>
+        </div>
+      </div>
+
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="in">
+    <div><b>议程之外</b>　BEYOND THE AGENDA<br>
+      © 2026 武汉大学新闻与传播学院 · 2024 级传播学 · 数字媒介工程综合实践<br>
+      <span class="src">数据：2008—2025 年二十届 G20《领导人宣言》英文全文实算，来源 G20 信息中心（多伦多大学 G20 研究组）</span></div>
+    <div><a href="#atlas">回到地图</a>　·　<a href="#puzzle">拼图</a></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="g20-data.js?v=28"></script>
+<script src="map.js?v=33"></script>
+<script src="story-game.js?v=21"></script>
+<script>
+/* 开头导语：按阅读速度逐行浮现，点击/滚动可跳过 */
+(function(){
+  var lead = document.getElementById("hmLead");
+  if (!lead) return;
+  var skip = document.getElementById("hmSkip");
+  var lines = [].slice.call(lead.querySelectorAll(".ln"));
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    lead.classList.remove("anim");
+    return;
+  }
+  var i = 0, timer = null, finished = false;
+  function finish(){
+    if (finished) return;
+    finished = true;
+    clearTimeout(timer);
+    lead.classList.remove("anim");
+    lines.forEach(function(el){ el.classList.add("on"); });
+    if (skip) skip.hidden = true;
+  }
+  function step(){
+    if (finished) return;
+    if (i >= lines.length) { finish(); return; }
+    var el = lines[i++];
+    el.classList.add("on");
+    var txt = (el.textContent || "").replace(/\s+/g, "");
+    /* 基础停留 430ms，每字再加 28ms；段末多停一拍 */
+    var delay = 430 + txt.length * 28;
+    if (!el.nextElementSibling) delay += 380;
+    timer = setTimeout(step, delay);
+  }
+  if (skip) {
+    skip.hidden = false;
+    skip.addEventListener("click", finish);
+  }
+  lead.addEventListener("click", function(e){ if (!e.target.closest("a")) finish(); });
+  window.addEventListener("scroll", function(){
+    if (!finished && window.scrollY > 420) finish();
+  }, {passive: true});
+  timer = setTimeout(step, 320);
+})();
+</script>
+</body>
+</html>
