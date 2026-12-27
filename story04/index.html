@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>矿石与远方 · 议程之外</title>
+<meta name="description" content="刚果（金）科卢韦齐：一个 20 岁的矿工下到 80 米，一块钴矿石从井口离开，最后装进你手里的设备。">
+<link rel="stylesheet" href="story-04.css">
+<link rel="stylesheet" href="story-04-flow.css">
+</head>
+<body>
+
+<!-- 深度轴 -->
+<div class="shaft" id="shaft" aria-hidden="true">
+  <i class="sh-wall l"></i><i class="sh-wall r"></i>
+  <div class="sh-rungs" id="shRungs"></div><div class="sh-nums" id="shNums"></div>
+  <i class="sh-legal" id="shLegal"></i><span class="sh-legallab">30</span><i class="sh-lamp" id="shLamp"></i>
+  <div class="sh-read"><b id="shRead">0</b><i>m</i></div>
+</div>
+
+<!-- 冷开场 -->
+<header class="hero" id="top">
+  <div class="hero-bg"><img src="assets/photos/hero-tunnel.jpg" alt="科卢韦齐一处手工矿的井口，一名矿工在洞口回望" fetchpriority="high"></div>
+  <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+  <div class="hero-top">
+    <div class="l"><span>STORY 04</span><span class="dot"></span><span>刚果（金） · 科卢韦齐</span></div>
+    <span>关键矿产与本地价值留存</span>
+  </div>
+  <div class="hero-in">
+    <div class="pre">A COBALT JOURNEY FROM EIGHTY METERS DOWN</div>
+    <h1>矿石与远方</h1>
+    <p class="dek"><b>在科卢韦齐，有人背着矿石爬出井口。</b><br>矿石将被送往远方。背它出来的人，又能走多远？</p>
+    <div class="hero-actions">
+      <a class="cue" href="#act1">进入矿井 ↓</a>
+      <a class="act-skip read-all" href="#bg01" data-read-all>直接读报道</a>
+    </div>
+  </div>
+  <div class="hero-credit">科卢韦齐井口的矿工，身份未核实。图片见《太报》报道</div>
+</header>
+
+<main>
+<!-- 第一幕 · 下井 -->
+<section class="vsec descent" id="s02" data-depth="0" data-dark="1">
+  <header class="act-head" id="act1">
+    <p class="act-label">第 1 幕 · 下井</p>
+    <h2 tabindex="-1">跟让下到八十米</h2>
+    <p class="act-lead">《经典》杂志报道过一位二十岁的矿工，名叫让。他喜欢文学，想当老师。下井时，没有升降机，也没有绳索，只有一架木梯。</p>
+    <a class="act-skip" href="#bg01" data-open-act="1">跳过下井，直接读报道 ↓</a>
+  </header>
+  <div class="dstage flow-interaction" id="dstage" tabindex="0" role="button" aria-label="按住，跟随让沿木梯下潜到八十米；松手暂停">
+    <div class="dviewport" aria-hidden="true"><div class="dphoto" id="dworld"><div class="dpanel p1"></div><div class="dpanel p2"></div><div class="dpanel p3"></div></div></div>
+    <canvas class="ddust" id="ddust"></canvas><div class="dlamp" id="dlamp"></div>
+    <div class="dintro" id="dintro"><span>科卢韦齐 · 井口</span><p>按住画面或空格键，沿木梯下井。</p></div>
+    <div class="dhands" id="dhands" aria-hidden="true">
+      <div class="dladder"><i class="lrail l"></i><i class="lrail r"></i><div class="lrungs" id="lrungs"></div></div>
+      <div class="dhand dleft">
+        <img class="grip" src="assets/photos/descent-hand-grip.png" alt="" draggable="false">
+        <img class="reach" src="assets/photos/descent-hand-reach.png" alt="" draggable="false">
+      </div>
+      <div class="dhand dright">
+        <img class="grip" src="assets/photos/descent-hand-grip.png" alt="" draggable="false">
+        <img class="reach" src="assets/photos/descent-hand-reach.png" alt="" draggable="false">
+      </div>
+    </div>
+    <div class="dcredit">AI 重建 · 井下场景示意</div>
+    <div class="dnum"><b id="dnum">0</b><span>米</span></div>
+    <div class="dscale"><span class="ds-cap">下潜深度</span><div class="dsticks" id="dsticks"></div><i id="dfill"></i><u></u><em>30<small>法定上限</small></em><em class="t">80<small>井底</small></em><strong class="dposition" id="dposition"><b id="dscaleNum">0</b><small>m</small></strong></div>
+    <div class="dhint" id="dhint"><span>按住下降</span><small>松手暂停</small></div>
+    <div class="dmsg" id="dmsg" role="status"></div>
+    <div class="dend" id="dend"><span>80米 · 井底</span><p>让和另外四名矿工，<br>要在这里工作六到八个小时。</p><small>多数时候坐着，或者跪着。</small><a class="dcontinue" href="#bg01" data-open-act="1">继续读井下报道 ↓</a></div>
+    <button class="dreplay" id="dreplay" type="button">再看一次 ↓</button>
+  </div>
+
+  <!-- 后置背景 01 -->
+  <div class="in dtext report-block" id="bg01" data-report="descent" data-story-gate="1">
+    <div class="report-intro"><p class="act-label">第 1 章 · 井下报道</p></div>
+    <header class="vhd"><h2>从法定深度到井底之间</h2><span class="mt">科卢韦齐<br>让，20 岁</span></header>
+    <div class="report-grid city-report" data-depth="0">
+      <div class="prose">
+        <p>科卢韦齐的街面红土一片，太阳一晒，整条街都泛着暗红。黄色矿卡车斗高过一旁的小巴，行人从车斗的阴影与矿工雕像的影子之间穿过去，房屋一路盖到坑沿，矿坑牢牢接住城市的边缘。2022 年，国际特赦组织的调查员来到这里时，看到的就是这样的距离——黄色铁门外就是一个下坡，坡下通向采坑。</p>
+        <p>20岁的让下井的地方在城边上，是一座手工矿。刚果（金）的矿业法把手工采矿的深度定在三十米，而让干活的地方在八十米，比法定深度多出一倍还不止。</p>
+      </div>
+      <figure class="fig fig-wide" data-dot="34,44"><div class="fig-img"><img src="assets/photos/city-truck.jpg" alt="科卢韦齐街头：一台黄色矿卡停在路边，旁边是矿工雕像、行人与店铺" loading="lazy"><i class="dot"></i><svg class="lead" aria-hidden="true"><path class="leadL" d=""/></svg></div><figcaption class="cap"><b>图 01</b><span>科卢韦齐：矿卡、矿工雕像与街道并置。</span><i>来源 · 《经典》杂志／Pascal Maitre · Panos Pictures</i></figcaption></figure>
+    </div>
+    <div class="depth-caption">
+      <p><strong>30 <small>米</small></strong>手工采矿法定深度上限</p>
+      <p><strong>80 <small>米</small></strong>让工作的井底</p>
+    </div>
+    <div class="report-grid mine-report" data-depth="80">
+      <figure class="fig fig-wide"><div class="fig-img"><img src="assets/photos/tunnel-team.jpg" alt="三名戴着头灯的矿工在狭窄矿巷里分选矿石" loading="lazy"></div><figcaption class="cap"><b>图 02</b><span>科卢韦齐的矿工在井下手选矿石。</span><i>来源 · 《经典》杂志／Pascal Maitre · Panos Pictures</i></figcaption></figure>
+      <div class="prose">
+        <p>井下的温度常年在<strong>四十度上下</strong>。让和另外四个人一组，在里面待六到八个小时，多数时候坐着或者跪着，把矿石从岩壁上敲下来，装进编织袋。头灯照到的地方，岩壁上泛着绿色的斑——那是含铜的矿物。</p>
+        <p>一天下来，一个小队出大约一百公斤矿石，背到井口。一百公斤听起来不多，但在八十米深、没有机械的井里，这是五个人一整天的产量。</p>
+        <p>让会说法语，喜欢文学，在热烈的非洲阳光下生长出文学教师的梦想。然而，他的父母付不起学费；在刚果（金），教师的工资既低，发得也不稳定。他于是下了井，成了科卢韦齐众多手工矿工里的一个。</p>
+      </div>
+    </div>
+    <article class="asamoah">
+      <h3>阿萨莫的三部手机</h3>
+      <p>在科卢韦齐，另一个男孩十四岁就下了井。他叫阿萨莫（Mujinga Tshikuta Asamoah）。从二十五米深的矿坑爬上来时，他背上压着五十公斤矿石。上了地面，还要把矿石洗净，交给矿商。</p>
+      <p>到三十岁接受采访时，阿萨莫穿着牛仔衬衫，戴着黑框眼镜，脚上的皮靴擦得发亮。他一边说话，一边轮流翻看三部手机。</p>
+      <blockquote>“这些手机的电池就是导致他一些好友身亡、以及帮助他摆脱贫困的原因。”</blockquote>
+      <cite>—— 林宜萱，<a href="https://www.taisounds.com/news/content/84/69136">《太报》转述《金融时报》采访</a></cite>
+      <p>阿萨莫说自己是少数幸运儿。他的姨丈在附近的穆坦达矿山工作，领到的薪水比他高，福利也好。后来，姨丈替他付了大学学费。</p>
+      <p>同样是学费，<a href="https://rhythms.tzuchiculture.org/?p=25868">让的父母</a>却没能凑齐。让和四名工友一天的劳动，到了井口，要先过一遍秤。</p>
+    </article>
+  </div>
+</section>
+
+<div class="act-bridge" data-story-gate="1"><div class="act-onward"><a class="act-primary" href="#act2">进入第二幕 · 过秤 ↓</a></div></div>
+
+<!-- 第二幕 · 过秤 -->
+<section class="vsec weighsec" id="s04" data-depth="0" data-story-gate="1">
+  <header class="act-head" id="act2">
+    <p class="act-label">第 2 幕 · 过秤</p>
+    <h2 tabindex="-1">这一袋，值多少？</h2>
+    <p class="act-lead">把矿袋放上秤，看看五个人一天的产量最后换成多少钱。</p>
+    <a class="act-skip" href="#weigh-report" data-open-act="2">跳过这一幕，直接读报道 ↓</a>
+  </header>
+
+  <div class="scale-scene flow-interaction" id="scale-scene">
+    <div class="yard">
+      <img class="yard-photo" src="assets/photos/weigh-scale-ai.png" alt="收矿棚里，低矮的金属磅秤" loading="lazy">
+      <button type="button" class="scale-sack" aria-label="提起矿袋" aria-pressed="false">
+        <img src="assets/photos/ore-sack-ai.png" alt="" draggable="false">
+      </button>
+      <button type="button" class="landing" aria-label="把矿袋放到秤台中央"><span>秤台</span></button>
+      <div class="readout-box" aria-hidden="true">
+        <div class="gauge"></div>
+        <span id="scale-weight">0</span> 公斤
+      </div>
+    </div>
+    <div class="scale-panel">
+      <p id="scale-instruction" role="status">把左下角的矿袋拖上秤台，或依次点选矿袋和秤台。</p>
+      <button class="act-secondary" id="scale-reset" type="button" hidden>重新过秤</button>
+      <a class="act-primary" id="scale-read" href="#weigh-report" data-open-act="2" hidden>阅读井口报道 ↓</a>
+    </div>
+    <p class="scale-credit">AI 重建 · 秤台与矿袋为示意。重量与收入取自人物报道。</p>
+  </div>
+
+  <div id="weigh-report" data-story-gate="2">
+    <p class="act-label">第 2 章 · 井口交易</p>
+    <div class="trade-scene">
+      <figure class="fig"><div class="fig-img"><img src="assets/photos/sacks-bicycle.jpg" alt="两名矿工推着驮满矿石袋的自行车，爬过红土坡" loading="lazy"></div><figcaption class="cap"><b>图 03</b><span>矿袋靠自行车推出矿区。</span><i>来源 · 《经典》杂志／Pascal Maitre · Panos Pictures</i></figcaption></figure>
+      <div>
+        <h2>这一袋，值多少？</h2>
+        <p>五个人在井下忙了一天，背出约一百公斤矿石。沉重的矿袋绑上自行车，人在前面推，遇到上坡就弯下腰，一步一步往上顶。收矿的地方烈日炎炎，在漫天红色尘土中，买主把他们的汗水一袋袋过秤，换成几张纸币。钱当场结清，没有合同，也没有收据。</p>
+        <p class="split-sum">五个人分，每人 <strong>5</strong> 美元。</p>
+      </div>
+    </div>
+    <div class="trade-scene" id="bg02" data-report="scale">
+      <div>
+        <h2>钱在哪一层离开井下</h2>
+        <p>矿石出了井口，先洗一遍，再卖。井下的赞助人提供伙食和工具，抽走大部分收入；收矿的买主再过一次秤，价格才定下来。从井下到出口，一块石头要经过几道手。价格一层层往上加，但加上去的部分，很少回到井下那些满面尘土与汗水的矿工手上。</p>
+        <p>让就在这条链的最底端。他原本想站上讲台，现在却和另外四个人搭班下井挖矿，把一天换成五美元。</p>
+      </div>
+      <figure class="fig"><div class="fig-img"><img src="assets/photos/man-hammer.jpg" alt="一名矿工坐在矿石堆里，举着锤子碎矿" loading="lazy"></div><figcaption class="cap"><b>图 04</b><span>矿工在矿石堆里碎矿。</span><i>来源 · Financial Times（经雅虎新闻转载）</i></figcaption></figure>
+    </div>
+    <div class="trade-outro">
+      <p>矿袋会离开科卢韦齐，跨过海洋，走向远方。可是让呢？</p>
+      <p>五个人一天背出的矿石，在井口装袋。让的劳动到这里换成了现金，矿石的旅程才刚开始。</p>
+    </div>
+  </div>
+</section>
+
+<div class="act-bridge earth" data-story-gate="2"><div class="act-onward"><a class="act-primary" href="#act3">进入第三幕 · 远行 ↓</a></div></div>
+
+<!-- 第三幕 · 远行 -->
+<div class="route-act" data-story-gate="2">
+  <header class="act-head" id="act3">
+    <p class="act-label">第 3 幕 · 远行</p>
+    <h2 tabindex="-1">从井底回到地表</h2>
+    <p class="act-lead">沿着剖面图里的竖井，跟随这袋矿石出井。</p>
+    <a class="act-skip" href="#china" data-open-act="3">直接阅读产业与社区报道 ↓</a>
+  </header>
+<!-- 剖面转场 -->
+<section class="turn" id="turn">
+  <div class="turn-hd"><span>−80 m · 回到地表</span></div>
+  <div class="turn-canvas"><div class="turn-figure">
+    <div class="turn-art"><img id="turnArt" src="assets/photos/shaft-section-ai-turn.png" alt="AI 场景重建的正视剖面：左侧城市与地表，中央竖井连接八十米井底，右侧为露天矿台阶；井内有木梁、爬梯与矿袋" draggable="false"></div>
+    <svg class="turn-overlay" viewBox="0 0 1240 365" aria-hidden="true"><path class="d g-line" pathLength="1" d="M0 64 H1240"/><path class="d legal" pathLength="1" d="M470 151 H700"/><path class="d route" pathLength="1" d="M590 295 V34 H1152"/><path class="route-flow" d="M590 295 V34 H1152"/><path class="d arrow" pathLength="1" d="M1132 26 L1158 34 L1132 42"/><circle class="route-dot" cx="590" cy="295" r="2.7"/><circle class="route-run" cx="590" cy="295" r="3.6"/><path class="d endmark" pathLength="1" d="M8 54 V74 M1232 54 V74"/><path class="d dim" pathLength="1" d="M452 64 V295 M444 64 H460 M444 295 H460 M444 151 H460"/></svg>
+    <div class="turn-labels" aria-hidden="true"><span class="tl-0">0 m　地表</span><span class="tl-30">−30 m　法定上限</span><span class="tl-80">−80 m　井底</span><span class="tl-route">运矿 · 出井，往中国</span></div>
+    <p class="turn-fallback">剖面底图未能加载；深度、法定线与运矿路径仍可在标注中阅读。</p>
+  </div></div>
+  <div class="turn-ft"><i class="aitag">AI 重建 · 示意画法</i><button class="turn-replay" id="turnReplay" type="button" hidden aria-label="重播剖面动效">↻ 重播</button></div>
+</section>
+<div class="hbar"><i></i></div>
+
+<!-- 流向图与价值尺 -->
+<section class="hsec cobalt route-sec" id="s08">
+  <div class="passage" id="routeResult">
+    <div class="voyage" id="flow">
+      <header class="voyage-title">
+        <h2>一块钴，走到电池里</h2>
+        <p>钴不是以金属的样子离开刚果（金）的。它会被处理成氢氧化钴，装进白色的编织袋，用卡车运到边境装船。看这块矿石离开让的手后会去到哪里。</p>
+      </header>
+      <div class="stills" role="group" aria-label="钴的旅程，选择任一站查看">
+        <button type="button" aria-pressed="false">
+          <img src="assets/photos/journey-plant.png" alt="" loading="lazy">
+          <span>冶炼</span><small>矿石制成氢氧化钴</small>
+        </button>
+        <button type="button" aria-pressed="false">
+          <img src="assets/photos/journey-bags.png" alt="" loading="lazy">
+          <span>装袋</span><small>装入白色编织袋</small>
+        </button>
+        <button type="button" aria-pressed="true">
+          <img src="assets/photos/journey-truck.png" alt="" loading="lazy">
+          <span>陆运</span><small>卡车将货物运到边境</small>
+        </button>
+        <button type="button" aria-pressed="false">
+          <img src="assets/photos/journey-port.png" alt="" loading="lazy">
+          <span>港口</span><small>转运至港口装船</small>
+        </button>
+        <button type="button" aria-pressed="false">
+          <img src="assets/photos/journey-ship.png" alt="" loading="lazy">
+          <span>海运</span><small>货轮驶往中国</small>
+        </button>
+        <button type="button" aria-pressed="false">
+          <img src="assets/photos/journey-battery-ai.png" alt="" loading="lazy">
+          <span>电池</span><small>精炼后制成正极材料，装入电池</small>
+        </button>
+      </div>
+      <div class="voyage-credit"><span>点选画面，查看沿途各站</span><span>AI 重建 · 流程示意</span></div>
+    </div>
+    <div class="trade">
+      <h3>2024 年，刚果（金）出口的钴去了哪里？</h3>
+      <p>出口 <b>20</b> 万吨中，<b>19</b> 万吨运往中国</p>
+      <div class="trade-line" aria-hidden="true"></div>
+      <div class="trade-key"><span>中国 · 约 95%</span><span>其余约 1 万吨</span></div>
+    </div>
+    <div class="shares" id="vruler">
+      <h3>占全球份额 <small>口径不同 · 不作加总</small></h3>
+      <div><b>76%</b>刚果（金）开采<small>USGS · 2024</small></div>
+      <div><b>75–78%</b>中国精炼<small>IEA · 2024</small></div>
+      <div><b>≈0</b>刚果（金）电池级钴盐产能</div>
+    </div>
+  </div>
+    <div class="hfull"><figure class="fig hfig"><div class="fig-img"><img src="assets/photos/bag-mountain.jpg" alt="红土坡上堆成山的空矿袋" loading="lazy"></div><figcaption class="cap"><b>图 05</b><span>科卢韦齐城外，红土坡上堆成山的空矿袋。</span><i>来源 · 《经典》杂志／Pascal Maitre · Panos Pictures</i></figcaption></figure></div>
+  <div class="act-onward"><a class="act-primary" href="#china" data-open-act="3">阅读产业与社区报道 ↓</a></div>
+</section>
+</div>
+
+<!-- 第三章与尾声 -->
+<div class="closing-report" data-story-gate="3">
+<section class="hsec china-final" id="china">
+  <div class="port-opening">
+  <p class="chapter-line">第 3 章 · 产业与社区</p>
+  <div class="hhead"><header class="hhd"><h2>中国来了，<br>价值留下了吗？</h2></header><p>矿石抵达中国以后，会被炼成硫酸钴，再做成前驱体、正极材料，最后装进电池，发挥最大的价值。但在科卢韦齐，矿产资源的“增值”仍不是一件已经完成的事。对此，中国并不是链外的旁观者。要看清中国的位置，需要同时翻开两本账。</p></div>
+  </div>
+  <div class="ledger-books">
+    <article class="ledger-book industry-book"><header><span>第一本账 · 产业</span><h3>中国已经改变了什么</h3></header><div class="prose">
+      <p>中国企业先以投资者和运营者的身份进入矿山。洛阳钼业运营 TFM（持股 80%）与 KFM（持股 71–72%），2024 年钴产量 <strong>11.4 万吨</strong>。矿石出井以后，又进入中国占主导地位的采购与精炼体系。中国因此既是这条链上的重要买方，也是把矿石变成电池材料的主要加工地。</p>
+      
+      <p>另一份账写在合同里。2024 年修订的 Sicomines 协议，把基建融资提高到约 <strong>70 亿美元</strong>，免税延至 2040 年。它把矿产、基础设施与税收优惠放进同一份安排，也说明中国的参与并不只是“买走矿石”。</p>
+      <p>企业还提供了另一种叙述：TFM 称员工以刚方为主，并把就业与培训列作本地贡献。但这一部分缺少独立媒体的第三方核实，此处仅保留为企业口径。</p>
+    </div><figure class="fig plate"><div class="fig-img"><img src="assets/photos/p4-refinery2.jpg" alt="精炼车间内成排的电解槽" loading="lazy"></div><figcaption class="cap"><b>图 06</b><span>精炼车间。</span><i>资料图片：由使用者提供</i></figcaption></figure></article>
+    <article class="ledger-book community-book"><header><span>第二本账 · 社区</span><h3>什么仍没有改变</h3></header><div class="prose">
+      <p>从矿坑往城里走，Cité Gécamines 住着大约三万九千人，房屋一直盖到坑沿。2022 年，国际特赦组织的调查员在这里记录下 130 余次访谈，内容涉及搬迁、补偿和污染。报告涉及的 COMMUS 是紫金矿业与刚果国家矿业公司 Gécamines 的合资企业。</p>
+      <p>埃德蒙·穆桑斯六十二岁。他在自家门上看见红漆写的「31A」和一个叉，才知道这块地要被征走。<q class="testimony">「我们没有要求搬迁，是公司和政府来告诉我们：这里有矿。」</q>他后来组织委员会，代表两百多户面临拆迁的家庭向省政府申诉。截至报告发布，没有进展。</p>
+      <p>塞西尔·伊萨卡的房子在同一片社区。矿山爆破之后，墙上裂开一道缝；2022 年 2 月，她站在裂缝前拍下一张照片。七个月后，房子被拆，原址只剩一堆砖。产业账里的投资与合同，并不能替她回答家去了哪里。</p>
+    </div><figure class="fig hfig paint"><div class="fig-img"><img src="assets/photos/p1-community.jpg" alt="黄门上用红漆写着 31A 和一个叉，远处是科卢韦齐露天矿" loading="lazy"><div class="call"><b>红漆 31A 与叉号</b><i>2022 年 2 月 · 调查员现场拍摄</i></div><svg class="co-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="co-sh" pathLength="1" d="M8 14.5 L8 30 L25.2 62.5"/><path class="co-p" pathLength="1" d="M8 14.5 L8 30 L25.2 62.5"/></svg><span class="co-dot"></span></div><figcaption class="cap"><b>图 07</b><span>Cité Gécamines 的门：红漆写「31A」与叉号。</span><i>来源 · © Amnesty International，摄影 Richard Kent</i></figcaption></figure></article>
+  </div>
+  <figure class="fig china-plate"><div class="fig-img"><img src="assets/photos/p1-community2.jpg" alt="左：2022 年 2 月，Cécile Isaka 指着墙上的裂缝；右：同年 9 月，她家的废墟" loading="lazy"></div><figcaption class="cap"><b>图 08</b><span>同一栋房子：2022 年 2 月的裂缝与同年 9 月的废墟。</span><i>来源 · © Amnesty International，摄影 Jean-Mobert Senga</i></figcaption></figure>
+  <div class="hnote"><b>证据边界</b><p>2023 年 9 月报告的调查发生在 2022 年。报告同时点名 Chemaf、ERG 等非中资企业，并附各企业书面回应；社区问题不能被写成单一国别责任。</p><span>来源：国际特赦组织／IBGDH《Powering Change or Business as Usual?》，2023 年 9 月</span></div>
+  <div class="china-synthesis"><span>两本账放在一起</span><p>中国已经深度进入这条产业链，既为刚果（金）带来资本、合同和加工能力，也进入围绕搬迁、补偿和本地增值的争议。此时此刻真正需要追问的，不是中国是否参与，而是——这种参与是否最终让更多价值留在了当地？</p></div>
+</section>
+
+<!-- 后置背景 03 -->
+<section class="hsec cobalt policy-sec report-block" id="s10" data-report="route">
+  <div class="hhead"><header class="hhd"><h2>禁令抬价，<br>为什么仍留不住价值？</h2><span class="mt">2025–2026<br>出口政策</span></header><p>2025 年 2 月，刚果（金）暂停钴出口。钴价从每吨 2.2 万美元涨到 5.4 万，2025 年 10 月转为配额制，2026 年 11 月再次暂停。禁令能影响价格，却不能直接变出电力、铁路和资本。</p></div>
+  <figure class="policy-dates" id="tl">
+    <figcaption>钴价变化 <small>报道中的两个价格锚点 · 万美元／吨</small></figcaption>
+    <div class="price-jump">2.2 <span>→</span> <strong>5.4</strong></div>
+    <ol>
+      <li><time>2024</time>出口正常</li>
+      <li><time>2025.02</time>暂停出口</li>
+      <li><time>2025.10</time>转为配额制</li>
+      <li><time>2026.11</time>再次暂停</li>
+    </ol>
+  </figure>
+  <div class="hgrid policy-copy"><div class="hside"><div class="prose"><p>Musompo 经济特区在 2025 年 11 月放缓，Buenassa 精炼厂最早 2029 年投产。一个资源国要把出口禁令变成本地加工能力，需要电力、铁路、资本，也需要建设工厂的时间。纸面上的价格变化，不会自动变成科卢韦齐城里的精炼线。</p><p>这也是这块矿石离开刚果（金）时留下的问题：资源能够影响全球电池产业，本国却还没有相应的电池级钴盐产能。出口政策试图把价值留下，但“留下”需要的不只是关上边境。</p></div></div><aside class="price-pair">
+    <p>一吨钴的出口价是 <span>5.4 <small>万美元</small></span></p>
+    <p>而让，一天只能挣 <span>5 <small>美元</small></span></p>
+  </aside></div>
+</section>
+
+<!-- G20 收束 -->
+<section class="decl" id="decl"><div class="decl-in"><div class="decl-top"><span>2025 年 11 月 · 约翰内斯堡</span></div><blockquote>“矿产应成为发展和增值的驱动力，<br>而非仅仅是原料出口。”</blockquote><cite>—— G20 约翰内斯堡领导人宣言，2025 年 11 月</cite><div class="decl-2"><div><b>但是</b>刚果（金）不是 G20 成员。《G20 关键矿产框架》是自愿、非约束文件，没有资金机制。</div><div><b>所以</b>宣言写下了方向，却没有替科卢韦齐建成精炼厂，也没有指定谁该为井下和社区的变化负责。</div></div><div class="mention mention-late" id="mention"><div class="mh"><b>「本地加工」</b><span>二十届 G20 领导人宣言中的提法</span></div><div class="mt" id="mTicks"></div><div class="mf"><b>10</b> 次提及，第一次是 <b>2014</b> 年。<span>来源：G20 历届宣言统计</span></div></div><p class="decl-src">来源：G20 约翰内斯堡领导人宣言（2025.11）；《G20 关键矿产框架》。</p></div></section>
+
+<!-- 尾声 -->
+<section class="return-shaft" id="s11">
+  <img src="assets/photos/bag-mountain.jpg" alt="科卢韦齐城外红土坡上的空矿袋" loading="lazy">
+  <div class="last-words">
+    <p class="act-label">尾声 · 科卢韦齐</p>
+    <p class="pk-lead">阿萨莫读大学的学费，来自姨丈在矿山挣的工资。让想当老师。在《经典》的报道里，他一天分到 5 美元。他脚下的矿石被运走、精炼，最后进入全球电池产业；他所在的城市，仍在等待加工能力、稳定的收入和不必失去的家。</p><h2 class="ask">矿石能走到很远的地方；<br>它留下的，能不能不只是矿坑？</h2>
+    <a class="return-map" href="../index.html">回到地图，查看四个坐标 →</a>
+  </div>
+  <small>空矿袋 · 《经典》杂志／Pascal Maitre · Panos Pictures</small>
+</section>
+
+<!-- 来源与口径 -->
+<section class="sources" id="evd">
+  <div class="wrap">
+    <h2>来源与口径</h2>
+    <p class="src-intro">每一句数字，止步在哪里。</p>
+
+    <div class="srcgrid">
+      <div class="srcrow"><span class="i">01</span><span class="c"><b>法定手工采矿深度 30 米</b>：《经典》杂志、金融时报报道表述。<em>止步处 · 本页未核到法条原文，采信报道表述</em></span></div>
+      <div class="srcrow"><span class="i">02</span><span class="c"><b>80 米、40℃、6–8 小时、100 公斤、25 美元</b>：《经典》杂志，Pascal Maitre／Panos Pictures。<em>止步处 · 单次人物特写，非抽样调查，未回访</em></span></div>
+      <div class="srcrow"><span class="i">03</span><span class="c"><b>钴产量占全球约 76%</b>：USGS，2024。<em>止步处 · 矿山产量口径；另有 2025 年 74.2% 口径，本页取 76%</em></span></div>
+      <div class="srcrow"><span class="i">04</span><span class="c"><b>精炼 75–78% 在中国；本地 ≈0</b>：IEA，2024。<em>止步处 · 「零产能」依据 2026 年前公开信息，制作前应再核</em></span></div>
+      <div class="srcrow"><span class="i">05</span><span class="c"><b>Cité Gécamines 3.9 万人、31A、访谈 130 余人</b>：国际特赦／IBGDH，2023 年 9 月。<em>止步处 · 调查发生在 2022 年；报告亦点名 Chemaf、ERG 并附回应</em></span></div>
+      <div class="srcrow"><span class="i">06</span><span class="c"><b>出口 20 万吨，19 万吨到中国</b>：刚果（金）矿业部（转引行业统计），2024。<em>止步处 · 其余 1 万吨流向未逐笔核实</em></span></div>
+      <div class="srcrow"><span class="i">07</span><span class="c"><b>2.2 万 → 5.4 万美元／吨</b>：报道转引，2025。<em>止步处 · 两个价格锚点，不是逐日行情</em></span></div>
+      <div class="srcrow"><span class="i">08</span><span class="c"><b>TFM 80%、KFM 71–72%、钴 11.4 万吨、70 亿美元、免税至 2040</b>：公司公告、路透社。<em>止步处 · 企业口径；就业与培训缺独立第三方核实</em></span></div>
+    </div>
+
+    <div class="credits">
+      <div class="cr"><b>人物</b><a href="https://rhythms.tzuchiculture.org/?p=25868">让 · 《经典》杂志</a>　<a href="https://www.taisounds.com/news/content/84/69136">阿萨莫 · 《太报》林宜萱</a></div>
+      <div class="cr"><b>首屏</b>科卢韦齐科卢韦齐井口的矿工，身份未核实。图片见《太报》报道。</div>
+      <div class="cr"><b>图 01</b>科卢韦齐：矿卡、矿工雕像与街道并置。《经典》杂志／Pascal Maitre · Panos Pictures。</div>
+      <div class="cr"><b>图 02</b>科卢韦齐的矿工在井下手选矿石。《经典》杂志／Pascal Maitre · Panos Pictures。</div>
+      <div class="cr"><b>图 03</b>矿袋靠自行车推出矿区。《经典》杂志／Pascal Maitre · Panos Pictures。</div>
+      <div class="cr"><b>图 04</b>矿工在矿石堆里碎矿。Financial Times（经雅虎新闻转载）。</div>
+      <div class="cr"><b>图 05</b>科卢韦齐城外，红土坡上堆成山的空矿袋。《经典》杂志／Pascal Maitre · Panos Pictures。</div>
+      <div class="cr"><b>图 06</b>精炼车间。资料图片：由使用者提供。</div>
+      <div class="cr"><b>图 07</b>Cité Gécamines 的门：红漆写「31A」与叉号。© Amnesty International，摄影 Richard Kent。</div>
+      <div class="cr"><b>图 08</b>同一栋房子：2022 年 2 月的裂缝与同年 9 月的废墟。© Amnesty International，摄影 Jean-Mobert Senga。</div>
+      <div class="cr"><b>底纹</b>下潜井壁、剖面与沿途流程画面为 AI 场景重建或流程示意，已在对应位置标注；其余底纹仅作版面示意。</div>
+      <div class="cr"><b>其他</b>部分流程图片来自 Pexels，仅作示意。</div>
+      <div class="cr"><b>说明</b>资料截至 2026 年 12 月。井下与交易场景依据《经典》杂志、金融时报、ABC 与国际特赦的实地报道拼合重建，报道没有写到的细节留空。</div>
+      <div class="cr"><b>授权</b>图片仅用于课程作业，未获正式授权，请勿转载。</div>
+    </div>
+
+    <div class="srcfoot">
+      <a class="back" href="../index.html"><s></s>回到地图</a>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+<script src="g20-data.js"></script><script src="story-04.js"></script>
+<script src="story-04-flow.js"></script>
+</body></html>

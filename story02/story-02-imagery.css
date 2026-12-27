@@ -1,0 +1,484 @@
+/* ============================================================================
+   一块稻田背后 · 影像与版面层
+   在 story-02.css 之后引入。只做"增加"，不改原有正文排版。
+   六个模块：全幅图带 band / 人像剧场 pstage / 横移档案 rail /
+             田埂切片 slice / 真实龟裂 tear
+   ========================================================================== */
+
+/* ---------- 1. 全幅图带 ---------- */
+.band {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #12140F;
+  isolation: isolate;
+}
+.band-media {
+  position: absolute;
+  inset: -10% 0;
+  z-index: 0;
+}
+.band-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 50%);
+  transform: translate3d(0, var(--py, 0px), 0) scale(1.06);
+  will-change: transform;
+}
+.band-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(10, 12, 9, .62) 0%, rgba(10, 12, 9, .06) 32%, rgba(10, 12, 9, .30) 62%, rgba(10, 12, 9, .78) 100%);
+}
+.band.tone-warm .band-veil {
+  background:
+    linear-gradient(180deg, rgba(30, 18, 8, .58) 0%, rgba(30, 18, 8, .04) 30%, rgba(30, 18, 8, .34) 66%, rgba(20, 12, 6, .82) 100%);
+}
+.band-in {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: flex-end;
+}
+.band.h-tall { height: min(78vh, 740px); min-height: 460px; }
+.band.h-screen { height: min(92vh, 900px); min-height: 560px; }
+
+.band-body {
+  padding-bottom: clamp(30px, 6vh, 68px);
+  max-width: 720px;
+  color: #F3EEDE;
+}
+.band-k {
+  display: block;
+  font: 500 10.5px/1 var(--mono, monospace);
+  letter-spacing: .24em;
+  color: rgba(243, 238, 222, .80);
+  margin-bottom: 18px;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .85);
+}
+.band-t {
+  font: 400 clamp(28px, 4.2vw, 56px)/1.16 var(--serif, serif);
+  letter-spacing: .01em;
+  color: #FBF7EA;
+  text-shadow: 0 2px 34px rgba(0, 0, 0, .34);
+}
+.band-t b {
+  font-weight: 400;
+  font-size: 1.34em;
+  color: #F0D69B;
+  margin-right: .1em;
+}
+.band-b {
+  margin-top: 20px;
+  max-width: 540px;
+  font: 400 15px/1.92 var(--serif, serif);
+  color: rgba(243, 238, 222, .84);
+  text-indent: 2em;
+  text-shadow: 0 1px 16px rgba(0, 0, 0, .35);
+}
+.band-credit {
+  margin-top: 18px;
+  font: 400 10.5px/1.6 var(--mono, monospace);
+  letter-spacing: .1em;
+  color: rgba(243, 238, 222, .52);
+}
+
+/* ---------- 2. 人像剧场 ---------- */
+.pstage {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  margin: 60px 0 0;
+  background: var(--paper2, #EAE4D2);
+  border-top: 1px solid var(--line, rgba(25, 21, 16, .16));
+  min-height: min(74vh, 680px);
+}
+.pstage-txt {
+  padding: clamp(30px, 4vw, 58px) clamp(26px, 3.2vw, 52px) clamp(30px, 4vw, 54px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.pstage-top { margin-bottom: 28px; }
+.pstage-lead {
+  margin: 0 0 auto;
+  font: 400 13px/1.94 var(--serif, serif);
+  color: var(--ink2, #3E3A31);
+  text-align: justify;
+}
+.pstage-no {
+  display: block;
+  margin-bottom: 12px;
+  font: 500 10.5px/1 var(--mono, monospace);
+  letter-spacing: .24em;
+  color: var(--red, #A33B2A);
+}
+.pstage-nm {
+  display: block;
+  font: 500 12px/1.5 var(--sans, sans-serif);
+  letter-spacing: .06em;
+  color: var(--muted, #7B7363);
+  margin-bottom: 0;
+}
+.pstage-q {
+  font: 400 clamp(19px, 2vw, 26px)/1.74 var(--serif, serif);
+  color: var(--ink, #191510);
+  letter-spacing: .01em;
+  margin-bottom: 26px;
+}
+.pstage-q::before { content: "「"; margin-left: -.5em; }
+.pstage-q::after { content: "」"; }
+.pstage-meta {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line, rgba(25, 21, 16, .14));
+  font: 400 11.5px/1.85 var(--mono, monospace);
+  letter-spacing: .03em;
+  color: var(--muted, #7B7363);
+}
+.pstage-img {
+  position: relative;
+  overflow: hidden;
+  background: #2A2A22;
+  min-height: 320px;
+}
+.pstage-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 26%);
+  transform: scale(1.02);
+  transition: transform 1.4s cubic-bezier(.2, .7, .2, 1);
+}
+.pstage:hover .pstage-img img { transform: scale(1.05); }
+.pstage-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(234, 228, 210, .18), rgba(0, 0, 0, 0) 22%);
+  pointer-events: none;
+}
+
+/* ---------- 3. 横移档案 ---------- */
+.rail {
+  position: relative;
+  padding: clamp(50px, 7vw, 84px) 0 clamp(38px, 5vw, 56px);
+  background: var(--paper, #F5F1E4);
+  overflow: hidden;
+}
+.rail-hd {
+  max-width: 1240px;
+  margin: 0 auto 26px;
+  padding: 0 40px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+.rail-hd h3 {
+  font: 400 21px/1.35 var(--serif, serif);
+  letter-spacing: .04em;
+  color: var(--ink, #191510);
+}
+.rail-hd span {
+  font: 400 10.5px/1.5 var(--mono, monospace);
+  letter-spacing: .16em;
+  color: var(--muted, #7B7363);
+  white-space: nowrap;
+}
+.rail-track {
+  display: flex;
+  gap: 16px;
+  padding: 0 40px 6px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  cursor: grab;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.rail-track::-webkit-scrollbar { display: none; }
+.rail-track.is-drag {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+.rail-track.is-drag * { pointer-events: none; }
+.rail-item {
+  flex: 0 0 clamp(268px, 39vw, 528px);
+  scroll-snap-align: center;
+}
+.rail-ph {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--paper2, #EAE4D2);
+}
+.rail-ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 40%);
+  filter: saturate(.84) contrast(1.02);
+  transition: transform 1.2s cubic-bezier(.2, .7, .2, 1), filter .7s;
+}
+.rail-item:hover .rail-ph img { transform: scale(1.045); filter: saturate(1); }
+.rail-ph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(25, 21, 16, .10);
+  pointer-events: none;
+}
+.rail-ph.is-void {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper3, #FBF8EF);
+  border: 1px dashed rgba(25, 21, 16, .22);
+}
+.rail-ph.is-void::after { display: none; }
+.void-in {
+  padding: 34px 30px;
+  text-align: left;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+.void-in b {
+  font: 400 clamp(26px, 3vw, 40px)/1.28 var(--serif, serif);
+  letter-spacing: .04em;
+  color: var(--ink, #191510);
+  font-weight: 400;
+}
+.void-in i {
+  font: 400 11px/1.7 var(--mono, monospace);
+  font-style: normal;
+  letter-spacing: .18em;
+  color: var(--red, #A33B2A);
+}
+.void-in span {
+  font: 400 12.5px/1.86 var(--serif, serif);
+  color: var(--muted, #7B7363);
+  max-width: 260px;
+}
+.rail-meta { margin-top: 13px; }
+.rail-nm {
+  font: 500 13px/1.5 var(--sans, sans-serif);
+  color: var(--ink, #191510);
+}
+.rail-nm small {
+  display: block;
+  margin-top: 4px;
+  font: 400 10px/1.5 var(--mono, monospace);
+  letter-spacing: .12em;
+  color: var(--muted, #7B7363);
+}
+.rail-tx {
+  margin-top: 9px;
+  font: 400 12.5px/1.76 var(--serif, serif);
+  color: var(--ink2, #3E3A31);
+}
+.rail-bar {
+  position: relative;
+  max-width: 1160px;
+  margin: 30px 40px 0;
+  height: 2px;
+  background: var(--line2, rgba(25, 21, 16, .07));
+  overflow: hidden;
+}
+.rail-bar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 18%;
+  background: var(--red, #A33B2A);
+  transition: width .1s linear, transform .1s linear;
+}
+
+/* ---------- 4. 田埂切片 ---------- */
+.slice {
+  display: flex;
+  width: 100%;
+  height: min(48vh, 440px);
+  overflow: hidden;
+  background: #38301F;
+  border-top: 1px solid var(--line, rgba(25, 21, 16, .16));
+  border-bottom: 1px solid var(--line, rgba(25, 21, 16, .16));
+}
+.slice i {
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  display: block;
+  --b: 0px;
+}
+/* 八条按固定节律错开：同一段田埂被依次推上推下，位移落在图本身，格子边界不动 */
+.slice i:nth-child(2) { --b: 34px; }
+.slice i:nth-child(3) { --b: -16px; }
+.slice i:nth-child(4) { --b: 52px; }
+.slice i:nth-child(5) { --b: -34px; }
+.slice i:nth-child(6) { --b: 12px; }
+.slice i:nth-child(7) { --b: 60px; }
+.slice i:nth-child(8) { --b: -22px; }
+.slice i + i { border-left: 1px solid rgba(245, 241, 228, .16); }
+.slice img {
+  position: absolute;
+  top: -90px;
+  height: calc(100% + 180px);
+  width: calc(var(--n, 8) * 100%);
+  left: calc(var(--i, 0) * -100%);
+  object-fit: cover;
+  object-position: 50% 50%;
+  filter: contrast(1.04) saturate(.96);
+  transform: translate3d(0, calc(var(--b) + var(--o, 0px)), 0);
+  will-change: transform;
+}
+.slice-foot {
+  padding: 15px 40px 16px;
+  background: var(--paper, #F5F1E4);
+  border-bottom: 1px solid var(--line, rgba(25, 21, 16, .16));
+  font: 400 11px/1.7 var(--mono, monospace);
+  letter-spacing: .1em;
+  color: var(--muted, #7B7363);
+}
+.slice-wrap { position: relative; }
+
+/* ---------- 5. 真实龟裂 ---------- */
+.tear {
+  position: relative;
+  width: 100%;
+  height: min(46vh, 420px);
+  overflow: hidden;
+  background: var(--paper, #F5F1E4);
+}
+.tear img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 52%;
+  filter: grayscale(.5) contrast(1.3) brightness(.84);
+  transform: scale(1.05);
+}
+.tear::before,
+.tear::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 38%;
+  pointer-events: none;
+  z-index: 2;
+}
+.tear::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--paper, #F5F1E4) 4%, rgba(245, 241, 228, 0) 100%);
+}
+.tear::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--paper, #F5F1E4) 4%, rgba(245, 241, 228, 0) 100%);
+}
+.tear-mk {
+  position: absolute;
+  z-index: 3;
+  right: 40px;
+  bottom: 16px;
+  font: 400 10px/1 var(--mono, monospace);
+  letter-spacing: .18em;
+  color: rgba(252, 250, 244, .82);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .62);
+}
+
+/* ---------- 7. 第五幕：整幕压图 ---------- */
+.act-dark.flood {
+  position: relative;
+  background: #0B0D09 url("assets/photos2/r09-rice-ear1.png") center 42% / cover no-repeat;
+  isolation: isolate;
+}
+.act-dark.flood::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #090B07;
+  opacity: var(--dim, .84);
+}
+.act-dark.flood::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse at 50% 44%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .48) 82%);
+  pointer-events: none;
+}
+.act-dark.flood > .in { position: relative; z-index: 1; }
+
+/* 引文块压在稻穗上时，给它一块可读的暗底，像碑石 */
+.act-dark.flood .decl {
+  background: rgba(10, 12, 8, .48);
+  border-top: 1px solid rgba(245, 241, 228, .22);
+  padding: 42px 40px 34px;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.act-dark.flood .figs {
+  background: rgba(10, 12, 8, .30);
+  padding: 4px 26px 22px;
+}
+.act-dark.flood .dark-p {
+  background: rgba(10, 12, 8, .34);
+  padding: 26px 30px;
+}
+
+/* ---------- 8. 响应式 ---------- */
+@media (max-width: 1000px) {
+  .pstage { grid-template-columns: 1fr; margin-right: 0; min-height: 0; }
+  .pstage-img { order: -1; min-height: 52vh; }
+  .pstage-txt { padding: 34px 0 6px; }
+  .band-in { padding: 0 32px; }
+}
+
+@media (max-width: 860px) {
+  .slice { height: 34vh; }
+  .tear { height: 34vh; }
+  .band.h-tall { height: 66vh; min-height: 420px; }
+  .band.h-screen { height: 76vh; min-height: 480px; }
+}
+
+@media (max-width: 640px) {
+  .act-dark.flood .decl { padding: 26px 20px 24px; }
+  .act-dark.flood .figs { padding: 2px 16px 18px; }
+  .act-dark.flood .dark-p { padding: 20px 18px; }
+  .band-in { padding: 0 22px; }
+  .band-body { padding-bottom: 30px; }
+  .band-t b { font-size: 1.2em; }
+  .rail-hd { padding: 0 22px; flex-direction: column; gap: 8px; }
+  .rail-track { padding: 0 22px 6px; gap: 12px; }
+  .rail-item { flex: 0 0 74vw; }
+  .rail-bar { margin: 24px 22px 0; }
+  .slice { height: 28vh; }
+  .slice-foot { padding-left: 22px; padding-right: 22px; font-size: 10px; }
+  .tear-mk { right: 22px; }
+  .pstage-img { min-height: 44vh; }
+  .pstage-q { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band-media img,
+  .slice i { transform: none !important; }
+  .rail-ph img { transition: none; }
+}

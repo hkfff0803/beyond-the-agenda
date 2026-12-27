@@ -1,0 +1,833 @@
+/* ============================================================================
+   《一块稻田背后》· 场景层
+   在 story-02.css、story-02-imagery.css 之后引入。
+   一页一个世界：雾青的纸、田埂的边、水位的刻。
+   ========================================================================== */
+
+:root {
+  --paper: #DDE3D4;
+  --paper2: #D2D9C6;
+  --paper3: #E3E8D8;
+  --ink: #20241F;
+  --ink2: #3C4239;
+  --muted: #6E7568;
+  --paddy: #1C3327;
+  --paddy2: #2E5642;
+  --grain: #B0862F;
+  --red: #9C3A28;
+  --line: rgba(32, 36, 31, .18);
+  --line2: rgba(32, 36, 31, .08);
+  --mud: #6B5A47;
+  --scene: url("assets/rice/scene/");
+}
+
+/* ---------- 纸：雾青的底，一层极细的纤维 ---------- */
+html { background: var(--paper); }
+
+body {
+  background: var(--paper);
+  transition: background-color 1.1s ease;
+}
+/* story-02.css 里原有的 feTurbulence 噪点恢复使用，只降一点强度 */
+body::after { opacity: .038; }
+
+/* ---------- 首屏：天刚亮，站在田埂上 ---------- */
+.hero {
+  background: #10140F;
+  min-height: 100svh;
+}
+.hero-media img {
+  object-position: 50% 46%;
+  filter: saturate(.94) contrast(1.03) brightness(1.02);
+}
+.hero-media::before {
+  background:
+    linear-gradient(100deg, rgba(8, 12, 9, .58) 0%, rgba(8, 12, 9, .34) 32%, rgba(8, 12, 9, .04) 58%, rgba(8, 12, 9, 0) 74%),
+    linear-gradient(to top, rgba(8, 12, 9, .62) 0%, rgba(8, 12, 9, .18) 30%, rgba(8, 12, 9, 0) 56%);
+}
+/* 原来的内缩细框去掉，画面自己就是满的 */
+.hero-media::after { display: none; }
+
+/* 底边化进纸里，不硬切 */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(221, 227, 212, 0) 0%, rgba(221, 227, 212, .55) 62%, var(--paper) 100%);
+}
+
+/* 刊头：三件东西各占一个位置，不挤成一坨 */
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "b span"
+    "i span";
+  align-items: center;
+  gap: 7px 20px;
+  padding-bottom: 13px;
+  margin-bottom: 34px;
+  border-bottom: 1px solid rgba(245, 241, 228, .26);
+  color: rgba(245, 241, 228, .86);
+}
+.masthead b {
+  grid-area: b;
+  font: 400 15px/1 var(--serif);
+  letter-spacing: .30em;
+}
+.masthead i {
+  grid-area: i;
+  font: 400 9px/1 var(--mono);
+  font-style: normal;
+  letter-spacing: .34em;
+  opacity: .58;
+}
+.masthead span {
+  grid-area: span;
+  margin-left: 0;
+  font: 400 9.5px/1 var(--mono);
+  letter-spacing: .22em;
+  opacity: .70;
+}
+
+.hero h1 { text-shadow: 0 4px 40px rgba(6, 10, 7, .42); }
+.dek { text-shadow: 0 2px 22px rgba(6, 10, 7, .34); }
+
+/* ---------- 田埂：把页面切成块的那道土墙 ---------- */
+.ridge {
+  position: relative;
+  height: 76px;
+  overflow: hidden;
+  background: #2A2E25;
+  isolation: isolate;
+}
+.ridge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+  filter: grayscale(.25) saturate(.62) contrast(1.06) brightness(.82);
+  transform: scale(1.04);
+}
+.ridge::before,
+.ridge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.ridge::before {
+  top: 0;
+  height: 46%;
+  background: linear-gradient(to bottom, var(--paper) 0%, rgba(221, 227, 212, 0) 100%);
+}
+.ridge::after {
+  bottom: 0;
+  height: 46%;
+  background: linear-gradient(to top, var(--paper) 0%, rgba(221, 227, 212, 0) 100%);
+}
+.ridge i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  z-index: 3;
+  height: 1px;
+  background: rgba(28, 51, 39, .42);
+}
+
+/* ---------- 暗幕：田里最后一点光 ---------- */
+.act-dark { background: transparent; }
+
+/* ---------- 后退键：进了正文就退到后面 ---------- */
+.back {
+  transition: opacity .45s ease, color .3s, border-color .3s, background .3s;
+}
+.back.is-dim {
+  opacity: .5;
+  background: rgba(18, 22, 18, .5);
+  border-color: rgba(245, 247, 238, .16);
+}
+.back.is-dim:hover, .back.is-dim:focus-visible {
+  opacity: 1;
+  background: rgba(18, 22, 18, .72);
+  border-color: rgba(245, 247, 238, .5);
+}
+
+/* ---------- 田埂：从上面看下去，一片田被切成块 ---------- */
+.ridge {
+  position: relative;
+  height: 132px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ridge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  filter: saturate(.62) contrast(1.04) brightness(.96);
+  transform: scale(1.02);
+}
+.ridge::before,
+.ridge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 34%;
+  pointer-events: none;
+}
+.ridge::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--paper) 0%, rgba(221, 227, 212, 0) 100%);
+}
+.ridge::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--paper) 0%, rgba(221, 227, 212, 0) 100%);
+}
+.ridge i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  z-index: 3;
+  height: 1px;
+  background: rgba(28, 51, 39, .28);
+}
+
+/* ---------- 幕首：一条水位刻度，不是装饰线 ---------- */
+.act-hd { position: relative; }
+.act-hd::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 16px;
+  margin-bottom: 26px;
+  background-image:
+    repeating-linear-gradient(to right, rgba(28, 51, 39, .34) 0 1px, transparent 1px 18px),
+    linear-gradient(to right, rgba(28, 51, 39, .30) 0 100%);
+  background-size: 100% 6px, 100% 1px;
+  background-position: 0 10px, 0 9px;
+  background-repeat: repeat-x, no-repeat;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 58%, rgba(0, 0, 0, .12) 100%);
+          mask-image: linear-gradient(to right, #000 0%, #000 58%, rgba(0, 0, 0, .12) 100%);
+}
+
+/* ---------- 幕首：一掀开就是另一个地方 ---------- */
+.act[data-scene] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.act[data-scene]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 700px;
+  z-index: -2;
+  background-image: var(--scene);
+  background-size: cover;
+  background-position: var(--scene-pos, 50% 45%);
+  filter: var(--scene-f, saturate(.72) contrast(1.03) brightness(.95));
+  transform: translate3d(0, var(--par, 0), 0) scale(1.06);
+  /* 底边化掉，接住任意一种页面底色 */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 46%, rgba(0, 0, 0, .50) 74%, transparent 92%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 46%, rgba(0, 0, 0, .50) 74%, transparent 92%);
+}
+.act[data-scene]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 700px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to right,
+      rgba(9, 13, 10, .52) 0%,
+      rgba(9, 13, 10, .30) 30%,
+      rgba(9, 13, 10, .06) 58%,
+      rgba(9, 13, 10, 0) 74%),
+    linear-gradient(to bottom,
+      rgba(10, 14, 11, .40) 0%,
+      rgba(10, 14, 11, .22) 36%,
+      rgba(10, 14, 11, .26) 66%,
+      rgba(10, 14, 11, .05) 88%,
+      rgba(10, 14, 11, 0) 100%);
+}
+
+.act[data-scene] .act-hd {
+  min-height: 604px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 56px;
+  margin-bottom: 0;
+}
+.act[data-scene] .act-hd::before {
+  border-top-color: rgba(245, 247, 238, .40);
+  background-image:
+    repeating-linear-gradient(to right, rgba(245, 247, 238, .46) 0 1px, transparent 1px 18px);
+  -webkit-mask-image: none;
+          mask-image: none;
+}
+.act[data-scene] .act-no {
+  position: static;
+  writing-mode: horizontal-tb;
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 16px;
+  padding: 5px 11px 5px 13px;
+  border: 1px solid rgba(245, 247, 238, .34);
+  color: rgba(245, 247, 238, .86);
+  letter-spacing: .34em;
+  font-size: 10px;
+}
+.act[data-scene] .act-hd h2 {
+  font-size: clamp(56px, 7.4vw, 96px);
+  line-height: 1.02;
+  letter-spacing: .015em;
+  font-weight: 500;
+  color: #F7F9F1;
+  text-shadow: 0 8px 46px rgba(4, 8, 5, .62);
+}
+.act[data-scene] .act-meta {
+  margin-top: 18px;
+  color: rgba(245, 247, 238, .76);
+  letter-spacing: .08em;
+}
+/* 单字幕名要撑得住整幅画 */
+#act1 .act-hd h2 {
+  font-size: clamp(104px, 13.4vw, 178px);
+  line-height: .92;
+  letter-spacing: .04em;
+}
+.act-hd::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 16px;
+  margin-bottom: 26px;
+  background-image:
+    repeating-linear-gradient(to right, rgba(28, 51, 39, .34) 0 1px, transparent 1px 18px),
+    linear-gradient(to right, rgba(28, 51, 39, .30) 0 100%);
+  background-size: 100% 6px, 100% 1px;
+  background-position: 0 10px, 0 9px;
+  background-repeat: repeat-x, no-repeat;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 58%, rgba(0, 0, 0, .12) 100%);
+          mask-image: linear-gradient(to right, #000 0%, #000 58%, rgba(0, 0, 0, .12) 100%);
+}
+
+/* 幕号回到朴素：小字，不加框 */
+.act-no {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  letter-spacing: .4em;
+}
+
+/* ---------- 数字幕：8.45，一格田里所有的水 ---------- */
+.figure-num {
+  position: relative;
+  padding: clamp(56px, 9vh, 104px) 0 clamp(48px, 7vh, 84px);
+  overflow: hidden;
+}
+.fn-in {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 clamp(28px, 4vw, 66px);
+  align-items: end;
+}
+.fn-l { position: relative; }
+.fn-k {
+  display: block;
+  margin-bottom: clamp(8px, 1.6vh, 20px);
+  font: 400 10.5px/1.7 var(--mono);
+  letter-spacing: .2em;
+  color: var(--muted);
+}
+.fn-big {
+  font: 400 clamp(96px, 17.4vw, 248px)/.82 var(--serif);
+  letter-spacing: -.038em;
+  color: var(--paddy);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.fn-unit {
+  display: block;
+  margin-top: 26px;
+  padding-left: .35em;
+  font: 400 11.5px/1 var(--mono);
+  letter-spacing: .3em;
+  color: var(--muted);
+}
+.fn-r {
+  max-width: 430px;
+  padding-bottom: clamp(10px, 2vh, 26px);
+}
+.fn-r p {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  line-height: 1.95;
+  color: var(--ink2);
+}
+.fn-r b { color: var(--paddy); font-weight: 600; }
+.fn-src {
+  display: block;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font: 400 10px/1.7 var(--mono);
+  letter-spacing: .05em;
+  color: var(--muted);
+}
+
+/* ---------- 图版：一张纸裱的照片，边角不描金 ---------- */
+.plate-img,
+.pstage-img,
+.slice,
+.tear {
+  box-shadow: 0 22px 46px -30px rgba(20, 24, 18, .75);
+}
+
+/* ---------- 等高线装饰退场：这一页不需要地图 ---------- */
+.contour { display: none; }
+
+/* ---------- 熄灯：让那束稻穗真的看得见 ---------- */
+#act5 { --dim: .55; }
+#act5 .prose,
+#act5 .decl,
+#act5 .figs { position: relative; z-index: 1; }
+
+/* 引文不再贴一块玻璃，改成从画面里浮出来的一层薄暗 */
+#act5 .decl {
+  background: rgba(10, 12, 8, .28);
+  border-top: 1px solid rgba(245, 247, 238, .18);
+  padding: 38px 40px 30px;
+  -webkit-backdrop-filter: blur(1.5px);
+          backdrop-filter: blur(1.5px);
+}
+#act5 .figs { background: rgba(10, 12, 8, .22); }
+
+/* ============================================================================
+   田：页面的四条边
+   下缘一条田埂，四角渗进来的泥，左边一根量水尺，顶上一层会动的雾。
+   全部 pointer-events:none，不挡任何一次点击。
+   ========================================================================== */
+.paddy-frame { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+
+/* 下缘：一条真的田埂 */
+.pf-ridge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 56px;
+  overflow: hidden;
+  /* 上沿化开，不压字 */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 60%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 60%);
+}
+.pf-ridge .band {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  background: url("assets/rice/parts/ridge-strip.jpg") left center / 50% 100% repeat-x;
+  filter: saturate(.66) contrast(1.02) brightness(.92);
+  will-change: transform;
+}
+/* 田埂上沿化进纸里，下沿收住页面 */
+.pf-ridge::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgba(20, 24, 18, 0) 0%, rgba(20, 24, 18, .05) 34%, rgba(20, 24, 18, .20) 100%);
+}
+/* 田埂的上沿是不平整的泥，不是一条直线 */
+.pf-ridge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -46px;
+  height: 48px;
+  background: linear-gradient(to bottom, rgba(221, 227, 212, 0) 0%, rgba(20, 24, 18, .12) 100%);
+  opacity: .6;
+}
+
+/* 两株从田埂上长出来的秧苗 */
+.pf-sprout {
+  position: absolute;
+  bottom: 24px;
+  width: 60px;
+  opacity: .95;
+  filter: drop-shadow(0 6px 10px rgba(10, 14, 10, .28));
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.pf-sprout.a { left: 6%; }
+.pf-sprout.b { right: 11%; width: 60px; transform: scaleX(-1); }
+
+/* 四角：泥从纸的角落渗进来 */
+.pf-corner {
+  position: absolute;
+  width: 232px;
+  height: 232px;
+  background: url("assets/rice/scene/c-mud.jpg") center / cover no-repeat;
+  filter: saturate(.5) contrast(1.02) brightness(.94);
+  opacity: .30;
+}
+.pf-corner.tl { top: 0; left: 0; -webkit-mask-image: radial-gradient(120% 120% at 0% 0%, #000 0%, transparent 62%); mask-image: radial-gradient(120% 120% at 0% 0%, #000 0%, transparent 62%); }
+.pf-corner.tr { top: 0; right: 0; -webkit-mask-image: radial-gradient(120% 120% at 100% 0%, #000 0%, transparent 62%); mask-image: radial-gradient(120% 120% at 100% 0%, #000 0%, transparent 62%); }
+.pf-corner.bl { bottom: 0; left: 0; -webkit-mask-image: radial-gradient(120% 120% at 0% 100%, #000 0%, transparent 58%); mask-image: radial-gradient(120% 120% at 0% 100%, #000 0%, transparent 58%); }
+.pf-corner.br { bottom: 0; right: 0; -webkit-mask-image: radial-gradient(120% 120% at 100% 100%, #000 0%, transparent 58%); mask-image: radial-gradient(120% 120% at 100% 100%, #000 0%, transparent 58%); }
+
+/* 顶部：一层会漂移的雾 */
+.pf-mist {
+  position: absolute;
+  top: 0;
+  left: -10%;
+  width: 120%;
+  height: 300px;
+  background: url("assets/rice/scene/a-mist-field.jpg") 50% 18% / 120% auto no-repeat;
+  filter: grayscale(.35) saturate(.4) brightness(1.3);
+  opacity: .34;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.5) 42%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.5) 42%, transparent 100%);
+  will-change: transform;
+}
+
+/* 左侧：一根真的量水尺，跟着正文走 */
+.pf-ruler {
+  position: absolute;
+  left: 30px;
+  top: 0;
+  width: 34px;
+  height: 320px;
+  color: var(--paddy);
+  will-change: transform;
+  transition: opacity .4s ease;
+}
+.pf-ruler .rl-track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 22px;
+  background:
+    repeating-linear-gradient(to bottom, rgba(28, 51, 39, .42) 0 1px, transparent 1px 12px),
+    linear-gradient(to bottom, rgba(28, 51, 39, .30) 0 100%);
+  background-size: 9px 100%, 1px 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0, 21px 0;
+}
+/* 每五格一根长刻 */
+.pf-ruler .rl-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(28, 51, 39, .50) 0 1px, transparent 1px 60px);
+  background-size: 16px 100%;
+  background-repeat: no-repeat;
+}
+.pf-ruler .rl-num {
+  position: absolute;
+  left: 26px;
+  font: 400 9px/1 var(--mono);
+  letter-spacing: .04em;
+  color: var(--muted);
+  transform: translateY(-50%);
+}
+.pf-ruler .rl-num.n15 { top: 0; }
+.pf-ruler .rl-num.n10 { top: 33.33%; }
+.pf-ruler .rl-num.n5 { top: 66.66%; }
+.pf-ruler .rl-num.n0 { top: 100%; }
+.pf-ruler .rl-mark {
+  position: absolute;
+  left: -6px;
+  width: 34px;
+  height: 2px;
+  background: var(--grain);
+  transform: translateY(-1px);
+  transition: top .5s ease;
+}
+.pf-ruler .rl-mark::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--grain);
+}
+.pf-ruler .rl-lbl {
+  position: absolute;
+  left: 26px;
+  width: 118px;
+  font: 400 9.5px/1.65 var(--mono);
+  letter-spacing: .06em;
+  color: var(--paddy2);
+  transition: top .5s ease;
+  transform: translateY(-50%);
+}
+.pf-ruler .rl-cap {
+  position: absolute;
+  left: -2px;
+  top: -34px;
+  font: 400 9.5px/1 var(--mono);
+  letter-spacing: .3em;
+  color: var(--muted);
+  writing-mode: vertical-rl;
+}
+
+/* 田干了：田埂变成裂土，秧苗不再出现 */
+.pf-ridge .band { transition: filter .9s ease, opacity .9s ease; }
+.pf-sprout { transition: opacity .6s ease; }
+html.paddy-dry .pf-ridge .band {
+  background-image:
+    linear-gradient(rgba(126, 96, 62, .58), rgba(126, 96, 62, .58)),
+    url("assets/rice/tex-cracked.jpg");
+  background-size: cover, 50% 100%;
+  filter: sepia(.32) saturate(.8) contrast(1.04) brightness(.8);
+}
+html.paddy-dry .pf-sprout { opacity: 0; }
+html.paddy-dry .pf-ridge {
+  -webkit-mask-image: linear-gradient(0deg, #000 62%, transparent);
+  mask-image: linear-gradient(0deg, #000 62%, transparent);
+}
+html.paddy-dry .pf-mist { opacity: .18; }
+
+/* 进了熄灯那一幕，框也跟着暗下去 */
+html.scene-dark .pf-corner { opacity: .16; }
+html.scene-dark .pf-ruler { color: #C9CFC0; }
+html.scene-dark .pf-ruler .rl-track {
+  background:
+    repeating-linear-gradient(to bottom, rgba(233, 238, 224, .34) 0 1px, transparent 1px 12px),
+    linear-gradient(to bottom, rgba(233, 238, 224, .28) 0 100%);
+  background-size: 9px 100%, 1px 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0, 21px 0;
+}
+html.scene-dark .pf-ruler .rl-track::after {
+  background: repeating-linear-gradient(to bottom, rgba(233, 238, 224, .44) 0 1px, transparent 1px 60px);
+  background-size: 16px 100%;
+  background-repeat: no-repeat;
+}
+html.scene-dark .pf-ruler .rl-num,
+html.scene-dark .pf-ruler .rl-cap { color: rgba(233, 238, 224, .56); }
+html.scene-dark .pf-ruler .rl-lbl { color: rgba(233, 238, 224, .82); }
+
+/* ---------- 散在田里的东西 ---------- */
+.spore {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform;
+}
+.spore img { display: block; width: 100%; height: auto; }
+
+/* 第一幕：一株稻穗站在幕号旁边 */
+#act1 .spore.ear {
+  right: 7%;
+  top: 210px;
+  width: 118px;
+  opacity: .9;
+  filter: drop-shadow(0 12px 22px rgba(8, 12, 8, .32));
+}
+
+/* 第二幕：闸口下的一块湿泥 */
+#act2 .spore.mud {
+  left: 3%;
+  top: 640px;
+  width: 132px;
+  opacity: .5;
+}
+
+/* 第二幕：田边的一小片水 */
+#act2 .spore.water {
+  right: 4%;
+  top: 900px;
+  width: 150px;
+  opacity: .34;
+  filter: saturate(.7);
+}
+
+/* 第七幕：秧苗留在最后一格 */
+#act7 .spore.seedling {
+  left: 5%;
+  bottom: 120px;
+  width: 92px;
+  opacity: .86;
+  filter: drop-shadow(0 8px 14px rgba(8, 12, 8, .26));
+}
+
+/* 追问这一幕：字要压在黄昏上 */
+#act7 .ask,
+#act7 .gap,
+#act7 .next { position: relative; z-index: 2; }
+#act7 .ask {
+  color: #F4F6EC;
+  text-shadow: 0 4px 30px rgba(8, 10, 6, .6);
+}
+#act7 .ask::before { background: rgba(244, 246, 236, .5); }
+#act7 .gap { color: rgba(244, 246, 236, .74); }
+#act7 .next { border-top-color: rgba(244, 246, 236, .28); color: rgba(244, 246, 236, .7); }
+#act7 .next a { color: #EFE7C8; border-bottom-color: rgba(239, 231, 200, .4); }
+
+/* ---------- 图版库退场 ---------- */
+.gallery[hidden] { display: none; }
+
+/* ---------- 首屏：可以拨开的那层雾 ---------- */
+.hero-fog {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-size: cover;
+  background-position: 50% 46%;
+  filter: blur(7px) brightness(1.14) saturate(.5);
+  opacity: .48;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+          mask-size: 100% 100%;
+}
+.hero-fog-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+/* 首屏的暗化层要留在雾下面 */
+.hero-media::before { z-index: 1; }
+
+/* 闸口里是真的水田：水随提闸涨起来 */
+.gate-water {
+  height: calc(var(--lift, 0) * 1.05px + 16px);
+  bottom: -16px;
+  background-image:
+    linear-gradient(to top, rgba(16, 34, 26, .42), rgba(40, 74, 56, .12) 70%, rgba(214, 232, 216, .18)),
+    url("assets/rice/scene/b-field-top.jpg");
+  background-size: cover, 100% auto;
+  background-position: center bottom, center bottom;
+  box-shadow: inset 0 10px 22px rgba(8, 18, 12, .22);
+}
+.gate-water::before {
+  height: 2px;
+  background: rgba(238, 246, 232, .62);
+  box-shadow: 0 3px 10px rgba(226, 240, 226, .28);
+}
+.gate-water::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(226, 240, 224, .16), transparent 26%);
+}
+
+/* ---------- 数字浮在水上 ---------- */
+.gate-behind { z-index: 3; }
+
+/* ---------- 涟漪放在滤镜外面，才不会被位移吃掉 ---------- */
+.water-rings { position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; pointer-events: none; z-index: 4; }
+/* 数字与说明贴着闸口上沿，不泡在水里 */
+.gate-behind { justify-content: flex-start; padding-top: 26px; gap: 10px; }
+.gate-behind .gb-cap {
+  max-width: 420px;
+  color: #2C3527;
+  text-shadow: 0 1px 3px rgba(228, 232, 214, .55);
+}
+.gate-window { isolation: isolate; }
+.wring {
+  position: absolute;
+  width: 22px;
+  height: 7px;
+  margin: -3.5px 0 0 -11px;
+  border: 1px solid rgba(238, 246, 236, .85);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(222, 240, 228, .3) inset;
+  animation: wring 1.85s cubic-bezier(.16, .6, .3, 1) forwards;
+}
+.wring::after {
+  content: "";
+  position: absolute;
+  inset: 3px 6px;
+  border: 1px solid rgba(238, 246, 236, .45);
+  border-radius: 50%;
+}
+@keyframes wring {
+  0% { transform: scale(.4); opacity: 0; }
+  12% { opacity: .95; }
+  100% { transform: scale(15, 5.5); opacity: 0; }
+}
+
+/* ---------- 窄屏：边框收成一圈，不挡字 ---------- */
+@media (max-width: 1240px) {
+  .pf-ruler { left: 14px; }
+  #act1 .spore.ear { right: 3%; width: 92px; }
+}
+
+@media (max-width: 1000px) {
+  .pf-ruler { display: none; }
+  .pf-corner { width: 150px; height: 150px; opacity: .22; }
+}
+
+/* 正文和页脚都留出田埂的高度，字不落在泥上 */
+body { padding-bottom: 56px; }
+main, footer { position: relative; z-index: 1; }
+.prose, .appx-list, .split-note, .figs { padding-bottom: 34px; }
+.appx, .foot { padding-bottom: 110px; }
+
+@media (max-width: 860px) {
+  body { padding-bottom: 54px; }
+  .pf-ridge { height: 54px; }
+  .pf-sprout { width: 44px; bottom: 18px; }
+  .pf-sprout.b { width: 34px; }
+  .pf-mist { height: 150px; opacity: .2; }
+  /* 手机上雾要薄，不然标题读不清 */
+  .hero-fog { opacity: .26; filter: blur(4px) saturate(.8) brightness(1.04); }
+  .hero-scroll, .hero-foot, .scroll-cue { bottom: 76px; }
+  main, footer { padding-bottom: 0; }
+  .prose, .appx, .figure-num { scroll-margin-bottom: 60px; }
+  #act1 .spore.ear { top: 130px; width: 62px; right: 5%; }
+  #act2 .spore.mud,
+  #act2 .spore.water { display: none; }
+  #act7 .spore.seedling { width: 54px; bottom: 90px; }
+}
+
+@media (max-width: 640px) {
+  .masthead {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "b"
+      "i"
+      "span";
+    gap: 7px;
+    align-items: start;
+  }
+  .masthead span { margin-top: 3px; }
+}

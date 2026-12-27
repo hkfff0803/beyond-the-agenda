@@ -1,0 +1,38 @@
+#act2 .act-scene { background-image:linear-gradient(90deg,#100d09f5,#100d09cf 38%,#100d0938),linear-gradient(0deg,#100c0ab0,transparent 35%),var(--scene); }
+#talk-entry { display:flex; flex-wrap:wrap; gap:8px 22px; }
+.talk-table { color:#f5e9d4; background:linear-gradient(#18130f49,#18130f80),url("assets/story-03/act2/negotiation-table.webp") center/cover #35251b; padding:clamp(28px,6vw,90px) 0; }
+.talk-shell { max-width:1000px; }
+.talk-top { display:flex; justify-content:space-between; gap:14px; align-items:center; font:13px/1.55 var(--sans); margin-bottom:16px; }
+.talk-top button { background:none; border:0; text-decoration:underline; }
+.talk-paper { position:relative; isolation:isolate; padding:clamp(20px,5vw,68px); color:#30281e; background:linear-gradient(#eee4cfbd,#e8d9bebd),url("assets/story-03/act1/ledger-page.webp") center/120% 120% #eee1c7; box-shadow:0 12px 40px #140e09b8; }
+.talk-paper h3 { font:600 clamp(29px,5vw,56px)/1.18 var(--serif); margin:0 0 18px; }
+.talk-paper p { max-width:40em; margin:10px 0 18px; }
+.talk-parties,.talk-papers,.talk-controls,.talk-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:20px 0; }
+.talk-party { position:relative; padding:20px 14px; background:linear-gradient(#0e130a63,#0a100ca0),url("assets/story-03/act2/folder-green.webp") center/cover #394334; color:#fff0d5; }
+.talk-party.commercial { background-image:linear-gradient(#180f0866,#1b110abc),url("assets/story-03/act2/folder-brown.webp"); }
+.talk-party h4 { background:url("assets/story-03/act2/brass-nameplate.webp") center/100% 100% no-repeat #b99b62; width:fit-content; min-width:128px; color:#1f190e; padding:7px 12px; margin:0 0 9px; font-size:15px; }
+.talk-party p { margin:0; }
+.talk-papers > p { padding-top:12px; border-top:1px solid #8a7352; margin:0; }
+.talk-controls,.talk-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.talk-slider { display:grid; grid-template-columns:1fr auto; gap:4px 8px; align-items:center; font:14px/1.55 var(--sans); }
+.talk-slider input { grid-column:span 2; width:100%; margin:0; height:36px; accent-color:#76532e; }
+.talk-slider output { font-weight:700; color:#613615; }
+.talk-metrics div { border-top:1px solid #8c7351; padding-top:10px; }
+.talk-metrics dd { margin:4px 0 0; font:500 clamp(23px,3.5vw,42px)/1.2 var(--serif); color:#314736; }
+.talk-note { font-size:14px; border-left:2px solid #856a48; padding-left:12px; }
+.talk-paper a { text-decoration:underline; text-underline-offset:3px; }
+.talk-next { border:1px solid #553e24; background:#3e3323; color:#fff1db; padding:9px 15px; margin:5px 8px 5px 0; min-height:42px; }
+.talk-next:hover { background:#59472e; }
+.talk-paper:has([data-talk=submit])::after { content:""; width:135px; aspect-ratio:5; position:absolute; right:4%; bottom:35px; background:url("assets/story-03/act2/fountain-pen.webp") center/contain no-repeat; pointer-events:none; }
+#talk-response[data-accepted=true] { color:#234631; font-weight:700; }
+.talk-news-portrait { margin:30px auto 44px; max-width:760px; }
+.talk-news-portrait img { width:100%; height:auto; }
+@media(max-width:720px) {
+ .talk-controls { grid-template-columns:1fr; }
+ .talk-paper::after { display:none; }
+ .talk-party { padding:10px; }
+ .talk-party h4 { min-width:0; font-size:13px; padding-inline:6px; }
+ .talk-metrics { gap:7px; }
+ .talk-metrics dt { font-size:12px; }
+ .talk-metrics dd { font-size:20px; }
+}

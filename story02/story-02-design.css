@@ -1,0 +1,536 @@
+/* Editorial treatment for the existing offline story and its controls. */
+:root {
+  --paper: #f5f0e4;
+  --ink: #242c25;
+  --ink-2: #3d493d;
+  --forest: #1b3128;
+  --paddy: #304e3d;
+  --gold: #e8ca90;
+  --ochre: #795321;
+  --rule: #52645155;
+  --fiber: url("assets/art/paper-grain.webp");
+}
+
+.hero {min-height: max(640px, 100svh); height: auto; display: flex; align-items: end}
+.hero::after {content: none}
+.hero-media img {object-position: 60% 54%; filter: saturate(.82)}
+.hero-media::after {
+  background: linear-gradient(90deg, #111e18ed, #142018a0 49%, #14201821 86%),
+              linear-gradient(0deg, #121f18e8, transparent 55%, #17211976);
+}
+.hero-top {padding-block: 0 16px; top: 26px}
+.hero-top::after {content: ""; position: absolute; inset: auto 48px 0; border-bottom: 1px solid #f0ead654}
+.hero-top .back {border: 0; background: transparent; padding-inline: 0}
+.hero-top .back:hover {text-decoration: underline; text-underline-offset: 4px}
+.hero-in {position: relative; width: 100%; padding-top: 145px; padding-bottom: clamp(30px, 6vh, 76px)}
+.hero h1 {font-size: clamp(54px, 8.4vw, 120px); letter-spacing: 0; line-height: 1.1}
+.hero-kicker {margin-bottom: 13px}
+.hero-dek {max-width: 35em; border-color: #e4ce9b7a; color: #f5f1e4}
+.hero-dek b {color: var(--gold)}
+.hero-meta .entry-actions a, .scene-start, .act-response .flow-next {background: #e8ca90; color: #182820}
+.hero-meta > span {align-self: end}
+.chapter-nav {background: #1b3128; border-color: #627366}
+.chapter-nav a {letter-spacing: .04em}
+
+.act {padding-block: clamp(64px, 8vw, 118px)}
+.act > .wrap, .sources > .wrap {max-width: 1216px}
+.act-people, .act-gates, .act-access, .act-south, #gate3 {
+  background-image: var(--fiber);
+  background-size: 850px auto;
+  background-blend-mode: multiply;
+}
+.act-people {background-color: #faf7ef}
+.act-gates {background-color: #e9eee4}
+.act-access {background-color: #f7f5eb}
+.act-south {padding-top: 0; background-color: #ebdfce}
+.act-head {grid-template-columns: minmax(75px, .18fr) 1fr; gap: 18px; padding-top: 22px}
+.act-head h2 {font-size: clamp(33px, 4.55vw, 60px); text-wrap: balance; letter-spacing: 0}
+.act-head .act-no {color: #745122; letter-spacing: .18em; padding-top: .55em}
+.act-head p:not(.act-lead) {color: #53594b}
+.act-head .act-lead {margin-top: 15px}
+.person-lead {align-items: center}
+.person-copy {min-width: 0}
+.person-copy .person-quote {color: #304c3e; border-left: 2px solid #9a7441; padding-left: 18px}
+.plate figcaption {
+  padding-block: 10px 0;
+  border-top: 0;
+  row-gap: 4px;
+}
+.fig-no {color: #795321}
+.fig-src {opacity: .9}
+.act-people .field-context, .act-people .field-story {
+  margin-top: clamp(48px, 7vw, 90px);
+  align-items: center;
+}
+.act-people .prose h3 {
+  margin: 0 0 18px;
+  font: 500 clamp(25px, 2.6vw, 36px)/1.4 var(--serif);
+  color: var(--paddy);
+}
+.act-people .prose p, .act-people .person-copy > p:not(.person-quote):not(.quote-credit) {
+  font-size: 17px;
+  line-height: 1.95;
+  color: var(--ink-2);
+  margin: 0 0 1em;
+}
+.act-people .person-copy .quote-credit {
+  font: 12px/1.7 var(--sans);
+  margin: 10px 0 0 20px;
+}
+.act-people .field-context blockquote {
+  margin: 1em 0;
+  padding-left: 1em;
+  border-left: 2px solid #9a7441;
+  font: 500 clamp(18px, 1.55vw, 22px)/1.85 var(--serif);
+  color: var(--paddy);
+}
+.act-people .plate-training {margin: 0}
+.act-people .plate-training img {height: auto}
+@media (max-width: 960px) {
+  .act-people .field-context, .act-people .field-story, .act-people .person-lead {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .act-people .field-context .prose, .act-people .field-story .prose {max-width: 100%}
+}
+.source-line {max-width: 70ch; color: #4c5247}
+
+.gate-nav {gap: 0; background: transparent; border-bottom: 0; margin-bottom: 48px}
+.gate-nav a {background: transparent; border-bottom: 1px solid var(--rule); min-height: 44px}
+.gate-nav a[aria-current], .gate-nav a:hover {background: #314c3d}
+.yield-compare {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(23px, 4.5vw, 56px);
+  padding-right: clamp(155px, 23%, 275px);
+  background: linear-gradient(120deg, #f8f2df, #ebe5cf);
+  box-shadow: inset 0 1px #faf6e8, inset 0 -1px #b6ab8b;
+  border: 0;
+}
+.yield-compare::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 12px 10px 12px auto;
+  width: 22%;
+  pointer-events: none;
+  background: url("assets/art/rice-botanical.webp") center right / contain no-repeat;
+}
+.yield-compare dl {gap: 0; margin-block: 24px}
+.yield-compare dl > div {padding: 12px 14px 14px 0; border-block: 1px solid #6d69504d}
+.yield-compare dl > div + div {padding-inline: 17px 0; border-left: 1px solid #6d69504d}
+.yield-compare dd {font-size: clamp(25px, 4.1vw, 57px); line-height: 1.15}
+.yield-compare dd small {display: inline-block; font-size: .42em}
+.yield-compare dl i {height: 5px}
+.yield-compare p {max-width: 58ch; margin-bottom: 0}
+.segmented {border: 0; border-bottom: 1px solid #7c816e}
+.segmented button {padding-inline: 11px}
+.segmented button[aria-pressed=true] {background: #2d4d3a}
+.story-intro::before {content: none}
+.intro-dry {--scene: url("assets/art/dryland-panorama.webp")}
+#gate3 {
+  background-color: #eee3d2;
+  margin-inline: calc(-1 * clamp(0px, 2vw, 28px));
+  padding: clamp(20px, 4vw, 48px);
+  border-top: 1px solid #8b725c75;
+}
+.soil-study {margin: 24px 0 0; max-width: 300px}
+.soil-study img {width: 100%; height: auto}
+.soil-study figcaption {font: 12px/1.5 var(--sans); color: #5d503e}
+
+.south-scene {height: clamp(290px, 54svh, 615px)}
+.regional-data {border-color: #8b725c}
+.regional-data .ipc-grid {border-top: 0; gap: 0 30px}
+.regional-data .ipc-grid > div {border: 0; padding: 20px 0; border-top: 1px solid #8b725c80}
+.regional-data .ipc-grid strong {color: #654533; letter-spacing: -.035em}
+.ipc-grid h4 {margin-bottom: 10px}
+.ipc-grid span {margin-top: 8px}
+.ipc-meter {height: 6px; background: #ccbaa2}
+.ipc-meter i {background: #8a4d35}
+.national-context {border-left: 2px solid #a58a69; padding-left: 16px}
+.access-return {align-items: center}
+.access-return img {max-height: 340px; object-fit: cover}
+.gbars {padding: 10px 0 0; border-color: var(--rule)}
+.gbar + .gbar {border-top: 1px solid #52645133}
+.gbar > div strong {font-variant-numeric: tabular-nums; color: #305140}
+
+.act-response {background: radial-gradient(ellipse at 80% 5%, #34483a, #1b3128 65%); color: #f1ebda}
+.act-response .act-head p:not(.act-lead) {color: #dbdece}
+.act-response .act-head .act-no {color: var(--gold)}
+.declaration-layout {gap: 20px 44px}
+.agenda-count, .declaration {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #869784;
+  margin: 0;
+  padding: 20px 0 0;
+}
+.declaration {padding-inline-start: clamp(0px, 2vw, 24px)}
+.declaration > p {margin-block: 6px 16px; max-width: 26em}
+.action-table :is(th, td) {border-color: #86978475}
+.action-table thead th {text-align: left}
+.timeline-tabs button[aria-selected=true] {background: #e8ca901b}
+.timeline-panels article {background: #e8ca900d}
+.closing-ask {font-size: clamp(29px, 5vw, 62px); text-wrap: balance}
+.sources {background: #192820}
+.source-grid p {color: #d1d9cd}
+
+@media (max-width: 760px) {
+  .hero-top {top: 18px}
+  .hero-top::after {inset-inline: 22px}
+  .hero-top .series-label {display: flex}
+  .hero-media img {object-position: 62% 50%}
+  .hero-media::after {
+    background: linear-gradient(0deg, #101e18fa 4%, #142019b8 50%, #19241b45),
+                linear-gradient(180deg, #15221981, transparent 27%);
+  }
+  .hero-in {padding-top: 120px; padding-bottom: 25px}
+  .hero h1 {font-size: clamp(42px, 10.3vw, 73px)}
+  .hero-meta > span {align-self: start; margin-top: 8px}
+  .entry-actions {flex-wrap: wrap}
+  .act {padding-block: 54px}
+  .act-south {padding-top: 0}
+  .act-head {grid-template-columns: 1fr; gap: 8px}
+  .act-head .act-no {padding-top: 0}
+  .act-head h2 {font-size: clamp(31px, 7.9vw, 43px)}
+  .yield-compare {padding: 20px 15px}
+  .yield-compare::after {content: none}
+  .yield-compare dl {gap: 0}
+  .yield-compare dl > div + div {padding-inline-start: 10px}
+  .yield-compare dd {font-size: clamp(23px, 6.9vw, 43px)}
+  .regional-data .ipc-grid > div {border-top: 1px solid #8b725c80}
+  .declaration {padding-inline-start: 0}
+}
+
+/* Three gates: keep the story and the controls on the same reading line. */
+.act-gates .gate .prose > p {
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.95;
+  margin-bottom: 1em;
+}
+.act-gates .modeste {grid-template-columns: minmax(230px, 2fr) 3fr}
+.act-gates .gate-body {align-items: center}
+.act-gates .seed-quote {
+  padding: 14px 0 14px 22px;
+  border-left: 2px solid #986e34;
+  margin: 26px 0;
+  font-size: clamp(23px, 2.35vw, 32px);
+}
+.act-gates .water-lead, #gate3 .dry-evidence .prose {
+  max-width: 43em;
+  margin: 32px auto 0;
+}
+#gate3 .soil-study {margin: 24px auto; text-align: center}
+#gate3 .dry-evidence .prose > p:last-child {
+  border-top: 1px solid #87694f55;
+  padding-top: 24px;
+  color: #593b28;
+}
+.yield-compare .yield-reading {display: block; margin-bottom: 6px; font-size: 15px}
+.yield-compare dd {font-family: Georgia, var(--serif)}
+.yield-compare dl i {
+  background: repeating-linear-gradient(105deg, #3c604d 0 5px, transparent 5px 7px);
+  height: 9px;
+}
+.yield-compare .project i {
+  background: repeating-linear-gradient(105deg, #87632d 0 5px, transparent 5px 7px);
+}
+.technique-tabs button.observed::after {
+  width: 10px;
+  height: 5px;
+  top: -4px;
+  border: solid var(--gold);
+  border-width: 0 0 2px 2px;
+  border-radius: 0;
+  background: #173529;
+  transform: rotate(-45deg);
+  outline: none;
+}
+.technique-tabs button[aria-selected=true] {
+  background: linear-gradient(180deg, #e4c27b18, transparent);
+  box-shadow: inset 0 2px var(--gold);
+}
+.technique-tabs button {text-align: center}
+.technique-tabs button::after {left: 49%}
+.technique .field-actions {gap: 14px; flex-wrap: wrap}
+.technique .field-actions .field-next {padding: 11px 14px}
+.technique .field-hint {border-top: 1px solid var(--hairline); padding-top: 14px}
+.technique .field-next:hover, .segmented button:hover {filter: brightness(1.1)}
+@media (max-width: 900px) {
+  .act-gates .modeste {grid-template-columns: 1fr}
+  .act-gates .gate-body {gap: 22px}
+  .act-gates .gate-body .gate-photo {max-width: 620px}
+}
+
+/* Act five: summit counts, farming decisions and cooperation milestones. */
+.act-response {
+  --muted-gold: #dfc38c;
+  --faint-line: #d4dec638;
+  background: radial-gradient(ellipse at 20% 0%, #33493b, #182f27 46%, #162b24);
+}
+.act-response .act-head .act-lead {max-width: 40em; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.9}
+.act-response .declaration-layout {grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 6%}
+.act-response .declaration {padding-left: 0}
+.act-response .declaration em {color: var(--gold); font-style: normal}
+.act-response .declaration cite {font: 13px/1.75 var(--sans); color: #ced9ca; margin-top: 16px}
+.act-response .declaration summary {color: var(--gold); font-size: 14px}
+.act-response .declaration details p {font: 17px/1.6 Georgia, serif}
+.agenda-count .count-top {align-items: center; gap: 18px}
+.agenda-count .count-top strong {font: 72px/1 Georgia, serif}
+.agenda-count .count-top strong small {font-size: 16px}
+.agenda-count .count-top > span {font-size: 14px; line-height: 1.7}
+.summit-bars {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  height: 66px;
+  margin: 32px 0 0;
+  padding-inline: 4px;
+}
+.summit-bars span {
+  flex: 0 0 10px;
+  background: #9eb7a1;
+  color: #dce7da;
+  text-align: center;
+  font: 13px/1 Georgia, serif;
+  text-indent: 0;
+  line-height: 0;
+  padding-top: 0;
+}
+.summit-bars span.selected {background: var(--gold); color: var(--gold)}
+.summit-bars span:not(:empty) {line-height: 16px; color: #162b24; font-weight: bold}
+#summitRange {
+  display: block;
+  width: 100%;
+  margin: 0;
+  height: 36px;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+  accent-color: var(--gold);
+}
+#summitRange::-webkit-slider-runnable-track {height: 2px; background: #a9bfa6}
+#summitRange::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid #273f32;
+  box-shadow: 0 0 0 1px var(--gold);
+}
+#summitRange::-moz-range-track {height: 2px; background: #a9bfa6}
+#summitRange::-moz-range-thumb {width: 16px; height: 16px; background: var(--gold); border-radius: 50%}
+.summit-chart .count-years {font-size: 11px}
+.summit-chart output {display: block; color: var(--gold); font: 15px/1.65 var(--sans); margin-top: 10px}
+.summit-chart[hidden] + .agenda-method .chart-instruction {display: none}
+.act-response .declaration-note, .act-response .return-to-field {
+  margin: clamp(32px, 5vw, 64px) auto 0;
+  max-width: 40em;
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.95;
+}
+.act-response .prose p {text-align: start}
+.act-response .action-section, .act-response .project-timeline {margin-top: clamp(52px, 7vw, 94px)}
+.action-ledger {margin: 26px 0 0; border-bottom: 1px solid var(--faint-line)}
+.action-ledger > div {
+  display: grid;
+  grid-template-columns: 1fr .9fr 1.8fr;
+  align-items: center;
+  gap: 4%;
+  padding-block: 30px;
+  border-top: 1px solid var(--faint-line);
+}
+.action-ledger dt {font-size: clamp(20px, 1.8vw, 26px); line-height: 1.55; text-wrap: balance}
+.action-ledger dd, .action-ledger p {margin: 0}
+.action-ledger dd {color: #dae3d6; line-height: 1.9}
+.action-ledger strong {display: block; font: 44px/1.2 Georgia, serif; white-space: nowrap; color: var(--gold)}
+.action-ledger small {font: 15px var(--sans); margin-left: 6px}
+.action-ledger dd span {font: 13px/1.6 var(--sans)}
+.action-ledger a, .timeline-panels a {color: var(--muted-gold); text-underline-offset: 5px}
+.act-response .timeline-intro {margin: 22px 0 32px; max-width: 42em; color: #dae3d6}
+.timeline-tabs {gap: 0; border: 0; position: relative}
+.timeline-tabs button {
+  position: relative;
+  padding: 16px 8px 12px;
+  border-top: 1px solid #a4b8a4;
+  border-bottom: 0;
+  color: #d3dece;
+}
+.timeline-tabs button::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #a4b8a4;
+}
+.timeline-tabs button strong {font: 23px/1.5 Georgia, serif; color: inherit}
+.timeline-tabs button[aria-selected=true], .timeline-tabs button:hover {color: var(--gold); background: #f4ce830e}
+.timeline-tabs button[aria-selected=true]::before {background: var(--gold); box-shadow: 0 0 0 5px #d5be8038}
+.timeline-panels article {padding: clamp(20px, 3vw, 40px); background: #f4ce830e; border-bottom: 1px solid var(--faint-line)}
+.timeline-panels article p {max-width: 43em; line-height: 1.9}
+.timeline-panels article a {display: inline-block; margin-top: 14px; font: 14px/1.7 var(--sans)}
+.act-response .source-line {max-width: 64em; margin-inline: auto}
+@media (max-width: 900px) {
+  .act-response .declaration-layout {grid-template-columns: 1fr; gap: 32px}
+  .action-ledger > div {grid-template-columns: 1fr 1fr; gap: 16px}
+  .action-ledger dd:last-child {grid-column: 1 / -1}
+  .agenda-count {max-width: 510px}
+}
+@media (max-width: 760px) {
+  .timeline-tabs {grid-template-columns: repeat(5,minmax(0,1fr))}
+  .timeline-tabs button {padding: 12px 2px; text-align: center; font-size: 12px}
+  .timeline-tabs button::before {left: calc(50% - 4px)}
+  .timeline-tabs button strong {font-size: clamp(13px, 3.7vw, 19px)}
+  .action-ledger strong {font-size: 34px}
+  .action-ledger small {font-size: 13px}
+  .action-ledger dt {font-size: 19px}
+  .summit-bars span {flex-basis: 8px}
+  .summit-bars {padding-inline: 5px}
+}
+@media (max-width: 420px) {
+  .action-ledger > div {grid-template-columns: 1fr; gap: 12px}
+  .action-ledger dd span {display: block}
+  .timeline-tabs button {font-size: 11px}
+  .agenda-count .count-top {gap: 12px}
+  .agenda-count .count-top > span {font-size: 13px}
+}
+
+/* The household, national estimates and the ten-country farm study. */
+.act-south .south-intro, .regional-data .prose, .act-access .chapter-turn {
+  max-width: 40em;
+  margin-inline: auto;
+}
+.act-south .prose p, .act-access .prose p, .access-return > div p {
+  text-align: start;
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.95;
+}
+.act-south .south-intro {margin-bottom: 36px}
+.act-south .harvest-cap {line-height: 1.8}
+.regional-data > h3, .act-access .prose h3 {
+  font: 500 clamp(25px, 2.8vw, 36px)/1.4 var(--serif);
+  text-wrap: balance;
+  margin: 0 0 20px;
+}
+.regional-data > h3 {text-align: center}
+.rice-output, .food-forecast, .regional-data > .research-detail {
+  max-width: 880px;
+  margin-inline: auto;
+}
+.rice-output {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 6%;
+  align-items: center;
+  margin-block: 36px 58px;
+  padding-block: 26px;
+  border-block: 1px solid #88644065;
+}
+.rice-output strong, .forecast-row strong {
+  font: 500 clamp(44px, 6.2vw, 82px)/1 Georgia, serif;
+  color: #723c25;
+  white-space: nowrap;
+}
+.rice-output small, .forecast-row small {font: 16px var(--sans)}
+.rice-output span, .food-forecast figcaption span, .yield-gap figcaption span {
+  display: block;
+  font: 13px/1.7 var(--sans);
+  color: #63523e;
+  margin-top: 9px;
+}
+.rice-output p, .forecast-row p, .forecast-note {margin: 0}
+.rice-output b {color: #783a24; font-size: 1.3em}
+.food-forecast, .yield-gap {
+  margin-block: 34px 22px;
+  padding: clamp(20px, 3.5vw, 44px);
+  background: #fffaf045;
+  border-block: 1px solid #8d704662;
+}
+.food-forecast figcaption, .yield-gap figcaption {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 500 clamp(21px, 2vw, 27px)/1.5 var(--serif);
+  text-wrap: balance;
+}
+.forecast-row {margin-top: 30px}
+.forecast-row > div:first-child, .gap-row > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px 16px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font: 14px/1.6 var(--sans);
+}
+.forecast-row strong {font-size: clamp(32px, 3.5vw, 46px)}
+.forecast-track {height: 20px; margin: 12px 0 8px; background: #8064421a}
+.forecast-track i {
+  display: block;
+  height: 100%;
+  width: var(--total);
+  background: linear-gradient(to right, #743321 var(--urgent), #c59861 var(--urgent));
+}
+.forecast-row p, .forecast-note {font: 14px/1.7 var(--sans); color: #5a4534}
+.forecast-row b {color: #743321}
+.forecast-note {border-top: 1px solid #86643b59; padding-top: 15px; margin-top: 24px}
+.research-detail {border-bottom: 1px solid var(--rule); padding-bottom: 14px; margin-block: 24px}
+.research-detail summary {font: 500 16px/1.7 var(--sans); cursor: pointer; padding: 10px 0; color: var(--paddy)}
+.act-south .research-detail summary {color: #663921}
+.research-detail p {margin: 12px 0; line-height: 1.9}
+.act-south .chapter-turn, .act-access .chapter-turn {margin-top: clamp(36px, 5vw, 68px)}
+.act-south .source-line, .act-access .source-line {margin-inline: auto; max-width: 60em}
+.access-return > div p {margin-bottom: 1em}
+.access-return .access-credit {margin: 0}
+.access-return img {height: auto}
+.farm-study {display: grid; grid-template-columns: 1fr 1.1fr; gap: 5%; align-items: center}
+.yield-gap {
+  margin: 0;
+  background: #f7f6e985;
+  padding: clamp(18px, 2.8vw, 34px);
+  border-color: var(--rule);
+  --rice: #345c48;
+  --hatch: repeating-linear-gradient(115deg, #a67635 0 2px, #efe1c2 2px 6px);
+}
+.yield-gap figcaption span {color: #495648}
+.gap-switch {display: flex; margin-top: 18px; flex-wrap: wrap; border-bottom: 1px solid var(--rule)}
+.gap-switch button {
+  padding: 10px 12px;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font: 14px/1.5 var(--sans);
+  color: var(--paddy);
+}
+.gap-switch button[aria-pressed=true] {background: var(--paddy); color: #fff9e8}
+.gap-row {margin-top: 22px}
+.gap-row strong {font: 500 20px/1.6 var(--serif); color: #714b1b}
+.gap-track {display: flex; height: 26px; margin-top: 8px}
+.gap-track::before, .gap-track::after {content: ""; transition: opacity .3s}
+.gap-track::before {width: var(--achieved); background: var(--rice); opacity: .48}
+.gap-track::after {flex: 1; background: var(--hatch)}
+.show-actual .gap-track::after {opacity: .35}
+.show-actual .gap-track::before {opacity: 1}
+.show-actual .gap-row strong {color: var(--rice)}
+.gap-key {display: flex; gap: 10px 18px; flex-wrap: wrap; margin: 18px 0; font: 13px/1.6 var(--sans)}
+.gap-key span::before {content: ""; display: inline-block; width: 16px; height: 10px; margin-right: 6px; background: var(--rice)}
+.gap-key span + span::before {background: var(--hatch)}
+.gap-reading {line-height: 1.8; margin: 18px 0 0; color: #334c3b}
+@media (max-width: 960px) {
+  .farm-study {grid-template-columns: 1fr; gap: 26px}
+  .farm-study > * {width: 100%; max-width: 680px; margin-inline: auto}
+}
+@media (max-width: 760px) {
+  .rice-output {grid-template-columns: 1fr; gap: 14px; margin-block: 24px 38px}
+  .regional-data > h3 {text-align: left}
+  .gap-switch button {padding-inline: 7px; font-size: 13px}
+  .gap-row > div:first-child {gap: 4px 8px}
+  .gap-row strong {font-size: 17px}
+  .forecast-row > div:first-child {flex-direction: column}
+}

@@ -1,0 +1,161 @@
+/* The barn is a single composition. Only the camera moves, never the captions. */
+.harvest {
+  margin: 36px 0 68px;
+  --straw: #f5d496;
+  --linen: #fff5dc;
+}
+.barn {
+  color: var(--linen);
+  background: #261a12;
+  box-shadow: 0 15px 36px -20px #39251487;
+}
+.barn-view {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+  background: url("assets/rice/harvest/01 (1).png") center/cover;
+  overflow: hidden;
+}
+#barnCanvas, .barn-view::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.barn-view::after {
+  content: "";
+  background: linear-gradient(180deg, #160d07dc, #1d10087d 13%, transparent 32%, transparent 75%, #1a0e0766);
+  z-index: 1;
+}
+.barn-heading {
+  position: absolute;
+  inset: 5% 5% auto;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  z-index: 2;
+  text-shadow: 0 2px 10px #130e08b3;
+}
+.barn-heading span {
+  display: block;
+  font: 13px/1.4 var(--sans);
+  letter-spacing: .12em;
+  color: var(--straw);
+}
+.barn-heading h3 {
+  margin: .28em 0 0;
+  font: 500 clamp(26px, 3.45vw, 46px)/1.15 var(--serif);
+  letter-spacing: .04em;
+}
+.harvest-total {
+  text-align: right;
+  font-size: 17px;
+  line-height: 1;
+  transition: opacity .18s;
+}
+.harvest-total strong {
+  display: inline-block;
+  font: 500 clamp(42px, 6vw, 78px)/.95 var(--serif);
+  letter-spacing: -.04em;
+  margin-top: 5px;
+}
+.barn.moving .harvest-total {opacity: 0}
+.barn-aftermath {
+  position: absolute;
+  z-index: 2;
+  bottom: 6%;
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  text-shadow: 0 1px 7px #100a05;
+  font: 500 clamp(18px, 2.25vw, 30px)/1.5 var(--serif);
+  transition: opacity .45s;
+}
+.barn.ready:not(.late) .barn-aftermath {opacity: 0; visibility: hidden}
+.barn.late .barn-aftermath {transition-delay: .2s}
+.barn.late .barn-view::after {
+  background: linear-gradient(#150d06cd,transparent 36%,transparent 64%,#120b05c9);
+}
+.barn-controls {
+  display: flex;
+  align-items: center;
+  gap: 6%;
+  padding: 16px 5%;
+  background: linear-gradient(#291c14f5,#211710f5), url("assets/rice/harvest/12.png") center/480px;
+  border-top: 1px solid #e9ba7754;
+}
+.barn-track {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+.barn button {
+  border: 0;
+  background: transparent;
+  color: #dacdbd;
+  min-height: 44px;
+  padding: 0;
+  white-space: nowrap;
+  font: 15px/1.35 var(--sans);
+  cursor: pointer;
+}
+.barn button[aria-pressed=true] {color: var(--straw); text-decoration: underline; text-underline-offset: 7px}
+.barn button:hover {color: white}
+.barn :focus-visible {outline: 2px solid var(--straw); outline-offset: 3px}
+.barn #barnPlay {
+  min-width: 11em;
+  background: var(--straw);
+  color: #352313;
+  padding: 10px 17px;
+}
+.barn #barnPlay:hover {background: #ffe6b8}
+#barnSlider {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 1;
+  width: 0;
+  min-width: 70px;
+  height: 48px;
+  margin: 0;
+  background: linear-gradient(90deg, var(--straw) var(--travel,0%), #93816c var(--travel,0%)) center/100% 2px no-repeat;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  --wood: url("assets/rice/harvest/11.png") center/115% auto no-repeat;
+}
+#barnSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 86px;
+  height: 46px;
+  background: var(--wood);
+  filter: drop-shadow(0 3px 4px #0009) brightness(1.25);
+}
+#barnSlider::-moz-range-thumb {
+  border: none;
+  width: 86px;
+  height: 46px;
+  background: var(--wood);
+}
+.harvest-cap {
+  margin: 17px 0 0;
+  color: #514433;
+  font: 13px/1.7 var(--sans);
+}
+@media(max-width: 760px) {
+  .harvest {margin: 24px -12px 48px}
+  .barn-view {aspect-ratio: 3 / 4}
+  .barn-heading {inset: 5% 4% auto}
+  .barn-heading h3 {font-size: clamp(19px, 5.6vw, 33px); letter-spacing: 0}
+  .barn-heading span {font-size: 11px; letter-spacing: .04em}
+  .harvest-total {font-size: 13px}
+  .harvest-total strong {font-size: clamp(32px, 9vw, 54px)}
+  .barn-controls {display: block; padding: 6px 5% 16px}
+  .barn-track {gap: 10px; margin-bottom: 6px}
+  .barn button {font-size: 13px}
+  .barn #barnPlay {width: 100%}
+  .harvest-cap {margin-inline: 12px}
+  #barnSlider::-webkit-slider-thumb {width: 56px}
+  #barnSlider::-moz-range-thumb {width: 56px}
+}

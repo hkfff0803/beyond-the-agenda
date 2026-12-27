@@ -1,0 +1,458 @@
+/* ============================================================================
+   《一块稻田背后》· 两个可以动手的地方
+   一、第二幕 · 脚踩脱粒机（法利踩着它，测产一公顷 8 吨）
+   二、第三幕 · 一百袋，和三袋半（齐沃里，上一年 100 袋，2026 年 3 袋半）
+   在 story-02.css → story-02-imagery.css → story-02-scene.css 之后引入。
+   ========================================================================== */
+
+/* ---------- 共用 ---------- */
+.pn {
+  margin: 52px 0 0 var(--gut);
+  max-width: 1000px;
+  position: relative;
+}
+.pn-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.pn-k {
+  font: 9.5px/1 var(--mono);
+  letter-spacing: .24em;
+  color: var(--muted);
+}
+.pn-note {
+  font: 10px/1.6 var(--mono);
+  letter-spacing: .1em;
+  color: var(--muted);
+  opacity: .8;
+}
+
+/* ============================================================================
+   一 · 脚踩脱粒机
+   ========================================================================== */
+.pn-thr { max-width: 820px; }
+.pn-thr-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 270px 1fr auto;
+  grid-template-rows: auto auto auto auto;
+  column-gap: 18px;
+  row-gap: 6px;
+  padding: 18px 28px 16px;
+  min-height: 0;
+  background:
+    linear-gradient(rgba(247, 243, 233, .94), rgba(233, 227, 211, .9)),
+    url("assets/rice/mat/soil.jpg") center/cover;
+  box-shadow: inset 0 0 70px rgba(25, 21, 16, .16);
+  touch-action: manipulation;
+}
+.pn-thr-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 机器：稻穗 + 滚筒 */
+.pn-thr-machine {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  position: relative;
+  height: 208px;
+  z-index: 3;
+}
+.pn-thr-sheaf {
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  width: 104px;
+  height: 186px;
+  transform-origin: 50% 4%;
+  transition: transform .09s ease-out;
+}
+.pn-thr-sheaf img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgba(25, 21, 16, .24));
+}
+.pn-thr-stage.kick .pn-thr-sheaf { transform: rotate(-4.5deg) translateY(3px); }
+
+.pn-thr-drum {
+  position: absolute;
+  left: 128px;
+  top: 68px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  z-index: 3;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(25, 21, 16, .5) 0 2deg, transparent 2deg 16deg),
+    radial-gradient(circle at 50% 42%, #6B5A47 0%, #4A3F32 60%, #2E2820 100%);
+  box-shadow:
+    inset 0 0 0 5px rgba(240, 234, 214, .32),
+    inset 0 0 22px rgba(0, 0, 0, .55),
+    0 10px 18px rgba(25, 21, 16, .28);
+  transition: transform .22s cubic-bezier(.2, .8, .2, 1);
+}
+.pn-thr-drum::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: #C9BFA4;
+  box-shadow: inset 0 0 0 3px rgba(25, 21, 16, .42);
+}
+.pn-thr-drum.spin { transform: rotate(108deg); }
+
+/* 数字 */
+.pn-thr-num {
+  grid-column: 3;
+  grid-row: 1;
+  z-index: 3;
+  text-align: right;
+  color: var(--paddy);
+  align-self: start;
+}
+.pn-thr-num b {
+  display: block;
+  font: 500 58px/1 var(--serif);
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--paddy);
+  transition: color .3s;
+}
+.pn-thr-num small {
+  font: 10px/1 var(--mono);
+  letter-spacing: .14em;
+  color: var(--paddy2);
+}
+.pn-thr.done .pn-thr-num b {
+  background-image: url("assets/photos2/r11-grains.png");
+  background-size: 300% auto;
+  background-position: 24% 46%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: .8px rgba(28, 51, 39, .55);
+}
+
+/* 踏板 */
+.pn-thr-pedal {
+  grid-column: 3;
+  grid-row: 2;
+  justify-self: end;
+  position: relative;
+  width: 150px;
+  height: 78px;
+  z-index: 4;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  margin-top: 4px;
+}
+.pn-thr-pedal:focus-visible .pn-thr-plate { box-shadow: 0 0 0 2px var(--paddy2); }
+.pn-thr-base {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 11px;
+  background: linear-gradient(180deg, #4A3F32, #2A241D);
+  border-radius: 2px;
+}
+.pn-thr-plate {
+  position: absolute;
+  left: 12px;
+  right: 4px;
+  bottom: 8px;
+  height: 30px;
+  border-radius: 4px;
+  transform-origin: 100% 100%;
+  transform: rotate(-18deg);
+  transition: transform .09s cubic-bezier(.2, .8, .2, 1);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .09) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #9A9483, #6E6A5C 58%, #4A4740);
+  box-shadow: 0 8px 14px rgba(25, 21, 16, .3), inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+.pn-thr-pedal.down .pn-thr-plate { transform: rotate(2deg); }
+.pn-thr-pedal .pn-thr-lbl {
+  position: absolute;
+  right: 0;
+  top: -6px;
+  font: 9px/1 var(--mono);
+  letter-spacing: .2em;
+  color: var(--paddy2);
+  white-space: nowrap;
+  opacity: .85;
+}
+
+/* 进度条：横贯整行 */
+.pn-thr-bar {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  position: relative;
+  height: 2px;
+  background: rgba(25, 21, 16, .16);
+  margin-top: 10px;
+}
+.pn-thr-bar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: var(--grain);
+  transition: width .22s ease-out;
+}
+
+/* 说明：单独一行 */
+.pn-thr-cap {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  margin: 6px 0 0;
+  z-index: 3;
+  font: 10.5px/1.7 var(--mono);
+  letter-spacing: .04em;
+  color: var(--ink2);
+}
+
+/* 踩满之后的收获 */
+.pn-thr-out {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 0 0;
+  font: 12px/1.6 var(--serif);
+  color: var(--ink2);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.pn-thr.done .pn-thr-out { opacity: 1; transform: none; }
+.pn-thr-out span {
+  font: 10px/1 var(--mono);
+  letter-spacing: .18em;
+  color: var(--muted);
+}
+.pn-thr-out b {
+  font: 500 16px/1 var(--serif);
+  color: var(--paddy);
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  background: rgba(246, 242, 229, .5);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .34s ease, transform .34s ease;
+}
+.pn-thr.done .pn-thr-out b { opacity: 1; transform: none; }
+.pn-thr.done .pn-thr-out b:nth-of-type(1) { transition-delay: .20s; }
+.pn-thr.done .pn-thr-out b:nth-of-type(2) { transition-delay: .40s; }
+.pn-thr.done .pn-thr-out b:nth-of-type(3) { transition-delay: .60s; }
+.pn-thr-out em {
+  font: 10px/1.6 var(--mono);
+  font-style: normal;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+
+/* ============================================================================
+   二 · 一百袋，和三袋半
+   ========================================================================== */
+.pn-bags { max-width: 1000px; }
+.pn-bags-box {
+  background: linear-gradient(rgba(247, 243, 232, .95), rgba(233, 227, 210, .93));
+  box-shadow: inset 0 0 70px rgba(25, 21, 16, .14);
+  padding: 24px 26px 20px;
+}
+.pn-bags-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.pn-bags-count {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--paddy);
+}
+.pn-bags-count b {
+  font: 500 60px/1 var(--serif);
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  transition: color .3s;
+}
+.pn-bags-count small {
+  font: 11px/1 var(--mono);
+  letter-spacing: .14em;
+  color: var(--paddy2);
+}
+.pn-bags-count em {
+  font: 10px/1 var(--mono);
+  font-style: normal;
+  letter-spacing: .18em;
+  color: var(--muted);
+  margin-left: 10px;
+}
+.pn-bags.done .pn-bags-count b {
+  background-image: url("assets/photos2/r11-grains.png");
+  background-size: 300% auto;
+  background-position: 24% 46%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: .8px rgba(28, 51, 39, .5);
+}
+
+/* 一百个袋子：20 × 5 */
+.pn-bags-grid {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 6px 7px;
+  align-items: end;
+}
+.pn-bag {
+  position: relative;
+  aspect-ratio: .86;
+  border-radius: 44% 44% 16% 16% / 28% 28% 10% 10%;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(0, 0, 0, .16)),
+    url("assets/photos2/r11-grains.png") center/cover;
+  box-shadow:
+    inset 0 0 0 1px rgba(25, 21, 16, .2),
+    inset 0 -4px 6px rgba(25, 21, 16, .22),
+    0 2px 3px rgba(25, 21, 16, .18);
+  transition: opacity .26s ease, transform .26s ease;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+  transform: rotate(var(--rot, 0deg));
+}
+/* 袋口那条扎绳 */
+.pn-bag::before {
+  content: "";
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  top: -5px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8A6A2E;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+.pn-bag.gone { opacity: .1; transform: rotate(var(--rot, 0deg)) scale(.72); }
+.pn-bag.gone::before { opacity: .25; }
+/* 那半袋 */
+.pn-bag.half {
+  background-size: 100% 200%;
+  background-position: center top;
+  clip-path: inset(50% 0 0 0);
+  transform: rotate(var(--rot, 0deg)) translateY(22%);
+  opacity: .92;
+}
+.pn-bag.half::before { display: none; }
+
+/* 滑杆 */
+.pn-bags-slider {
+  position: relative;
+  margin-top: 20px;
+  padding: 0 2px;
+}
+.pn-bags-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 26px;
+  background: transparent;
+  cursor: ew-resize;
+  margin: 0;
+  display: block;
+}
+.pn-bags-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: rgba(25, 21, 16, .22);
+}
+.pn-bags-range::-moz-range-track {
+  height: 2px;
+  background: rgba(25, 21, 16, .22);
+}
+.pn-bags-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: var(--paddy);
+  border: 2px solid var(--paper3);
+  box-shadow: 0 2px 8px rgba(25, 21, 16, .35);
+}
+.pn-bags-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--paddy);
+  border: 2px solid var(--paper3);
+  box-shadow: 0 2px 8px rgba(25, 21, 16, .35);
+}
+.pn-bags-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  font: 9.5px/1 var(--mono);
+  letter-spacing: .2em;
+  color: var(--muted);
+}
+.pn-bags-scale .r { color: var(--red); }
+.pn-bags-cap {
+  margin: 16px 0 0;
+  font: 11px/1.95 var(--mono);
+  color: var(--ink2);
+  max-width: 44em;
+}
+.pn-bags-cap b { font-weight: 600; color: var(--paddy); }
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 860px) {
+  .pn { margin-left: 0; }
+  .pn-thr-stage { grid-template-columns: 160px 1fr auto; column-gap: 10px; padding: 14px 18px 14px; }
+  .pn-thr-machine { height: 156px; }
+  .pn-thr-sheaf { width: 68px; height: 134px; left: 0; top: 4px; }
+  .pn-thr-drum { left: 78px; top: 46px; width: 62px; height: 62px; }
+  .pn-thr-num b { font-size: 44px; }
+  .pn-thr-pedal { width: 124px; height: 66px; }
+  .pn-bags-grid { grid-template-columns: repeat(10, 1fr); gap: 5px; }
+  .pn-bags-count b { font-size: 44px; }
+}
+@media (max-width: 480px) {
+  .pn-thr-stage { grid-template-columns: 112px 1fr auto; padding: 12px 14px 12px; }
+  .pn-thr-machine { height: 124px; }
+  .pn-thr-sheaf { width: 52px; height: 106px; }
+  .pn-thr-drum { left: 56px; top: 38px; width: 50px; height: 50px; }
+  .pn-thr-num b { font-size: 34px; }
+  .pn-thr-pedal { width: 104px; height: 58px; }
+  .pn-bags-box { padding: 16px 14px 14px; }
+  .pn-bags-grid { gap: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pn-thr-sheaf, .pn-thr-drum, .pn-thr-plate { transition: none; }
+  .pn-bag { transition: none; }
+}

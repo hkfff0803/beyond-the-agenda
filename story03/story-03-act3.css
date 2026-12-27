@@ -1,0 +1,49 @@
+/* 第三幕 · 纪实照片和正文 */
+#act3 {background:#ebe6d9;color:#23372e;font-family:"Songti SC",SimSun,serif}
+#act3 a:not(.story-button){color:inherit;text-decoration:underline;text-underline-offset:.23em;text-decoration-color:#849281}
+.life-intro {padding:clamp(64px,8vw,130px) 0;background:linear-gradient(115deg,#eee9dc,#cecdbb)}
+.life-opening,.life-pair {display:grid;grid-template-columns: .9fr 1.1fr;gap:5%;align-items:center}
+#act3 .act-copy h2,#act3 h3 {font-size:clamp(32px,4vw,60px);line-height:1.26;font-weight:600;color:inherit;letter-spacing:.015em;margin:16px 0 30px}
+#act3 h3 {font-size:clamp(26px,3vw,42px)}
+#act3 .act-copy p:not(.act-kicker),.life-text p {font-size:clamp(17px,1.35vw,20px);line-height:2;margin:0 0 1.15em;color:inherit}
+#act3 .story-button:hover {background:#273c32;color:#fff}
+#act3 .life-photo {margin:0;min-width:0}
+.life-photo img {width:100%;display:block;height:auto}
+.life-photo figcaption,.life-text small,.life-budget small {display:block;font:14px/1.75 system-ui,sans-serif;margin-top:12px}
+.life-photo small {display:block;font-size:12px;margin-top:4px;opacity:.82}
+.life-text {max-width:680px;margin-inline:auto}
+.life-text>span {font:14px system-ui,sans-serif;letter-spacing:.15em}
+.life-pair {grid-template-columns:1.65fr 1fr;align-items:end;gap:2.5%;margin:clamp(32px,5vw,72px) auto}
+.life-fields {grid-template-columns:1fr 1.2fr;align-items:start}
+#act3 #s6 {background:#192d26;color:#f1ecdc;padding-bottom:0}
+#act3 .life-close {padding:clamp(50px,7vw,106px) 0}
+#act3 .act-next {padding-block:36px}
+/* 桌面物件不阻挡正文，数字随账本等比缩放 */
+.life-table {margin-top:56px;overflow:hidden;background:linear-gradient(transparent 30%,#131c19 76%),url(assets/story-03/act3/family-table.webp) center top/cover}
+.life-still {position:relative;width:min(100%,1320px);margin:auto;aspect-ratio:2.52;container-type:inline-size}
+.life-still img,.life-ledger {position:absolute;filter:drop-shadow(4px 10px 9px #1b0f0b66)}
+.lt-book {width:23%;left:1%;top:4%}
+.lt-cloth {width:23%;left:-3%;top:38%;transform:rotate(-14deg)}
+.lt-slip {width:13%;right:15%;top:23%;transform:rotate(12deg)}
+.lt-bag {width:22%;right:-2%;top:7%;transform:rotate(-9deg)}
+.life-ledger {background:url(assets/story-03/act3/household-ledger.webp) center/contain no-repeat;inset:50% auto auto 50%;transform:translate(-50%,-50%) rotate(-2deg);width:54%;aspect-ratio:22/15;display:flex;align-items:center;text-align:center;color:#32382f;font-size:1.5cqw}
+.life-ledger div {width:50%}
+.life-ledger strong {display:block;font:italic 5cqw/1.6 Georgia,serif}
+.life-ledger div+div strong {color:#923b24}
+.life-budget {width:min(90%,600px);margin:auto;text-align:center;padding:24px 0 52px}
+.life-budget label {font-size:clamp(17px,1.7vw,23px)}
+#foodBudget {width:90%;height:40px;margin:14px auto;accent-color:#d6ac6c;cursor:pointer}
+.life-budget p {font-size:18px;color:#f2cf96}
+.life-budget small {color:#c2c5b9;font-size:13px}
+@media(max-width:800px){
+ .life-opening,.life-pair {grid-template-columns:1fr;gap:28px}
+ .life-pair:not(.life-fields) figure+figure {width:78%;justify-self:end}
+ .life-still {aspect-ratio:1.24}
+ .life-ledger {width:96%;font-size:3.15cqw;top:55%}
+ .life-ledger strong {font-size:9cqw}
+ .lt-book,.lt-cloth {top:-10%;left:0;width:34%}
+ .lt-slip,.lt-bag {top:-8%;width:29%}
+ .life-table {background-size:auto,cover;background-repeat:no-repeat;background-color:#131c19}
+ .life-budget {padding-top:10px}
+}
+
